@@ -196,6 +196,24 @@ Falsifier fired (results and table in `P=np-hypothesis.md`). The sign rule does 
 
 ---
 
+## Note 2026-12-29: EDG_007 run (OBSERVED)
+
+EDG_007's pre-registered falsifier **fired**. Script: `experiments/edge4_edg007.py`; raw data: `experiments/edge4_edg007_results.json`. Same EDG_001 instance set (seed 2026, clause ratio 4.26, 20 satisfiable instances per size, budget 60,000 energy calls, first-hit scoring). Seed reproducibility control (`ml_random` at n = 12 vs `edge4_multilevel_results.json`): identical.
+
+- **Power check (run before main comparison): PASS.** `len(levels) > 1` on 20/20 instances at every tested n (12..60), and one full cycle's estimated evaluations (3,600 to 18,150) is below the 60,000 budget on 20/20 instances, exceeding the 2/20 gap threshold at n >= 44. Post-run, `plain_cycled` and `ml_random` differed on 15/20 (n=44), 18/20 (n=52), and 15/20 (n=60) runs; `plain_cycled` and `plain_cycled_random` differed on 11/20, 13/20, and 8/20 runs at n = 44, 52, 60.
+- **OBSERVED solved counts (out of 20, @ median evals over solved runs):**
+  - n = 12: `plain` 20/20 (@821), `ml_random` 20/20 (@1867), `plain_cycled` 20/20 (@413), `plain_cycled_random` 20/20 (@413)
+  - n = 20: `plain` 20/20 (@18989), `ml_random` 19/20 (@9510), `plain_cycled` 19/20 (@2821), `plain_cycled_random` 20/20 (@2928)
+  - n = 28: `plain` 19/20 (@35021), `ml_random` 18/20 (@10788), `plain_cycled` 19/20 (@3154), `plain_cycled_random` 19/20 (@3154)
+  - n = 36: `plain` 14/20 (@42602), `ml_random` 18/20 (@6726), `plain_cycled` 16/20 (@4893), `plain_cycled_random` 18/20 (@5834)
+  - n = 44: `plain` 9/20 (@47198), `ml_random` 7/20 (@10412), `plain_cycled` 14/20 (@18425), `plain_cycled_random` 10/20 (@18187)
+  - n = 52: `plain` 9/20 (@54053), `ml_random` 11/20 (@25468), `plain_cycled` 17/20 (@21413), `plain_cycled_random` 15/20 (@20408)
+  - n = 60: `plain` 4/20 (@51099), `ml_random` 9/20 (@33373), `plain_cycled` 12/20 (@13047), `plain_cycled_random` 15/20 (@17819)
+- **Falsifier check (`plain_cycled - ml_random` at n >= 44):** +7/20 at n = 44, +6/20 at n = 52, +3/20 at n = 60 (`plain_cycled_random - ml_random`: +3/20, +4/20, +6/20). Both cycled full-formula arms exceed `ml_random` at every n >= 44.
+- **Scope reading:** on this engine at n <= 60, the cycle/restart schedule carries the entire EDG_001 multilevel gain; coarse-to-fine adds nothing over running the same schedule on the full formula. Following EDG_007's own "What it opens", edge 4 currently has no evidence on this engine, and the multilevel result reduces to a restart effect.
+
+---
+
 ## Held, to return to (2026-10-27)
 
 Marked by the operator as questions to return to, not started:
