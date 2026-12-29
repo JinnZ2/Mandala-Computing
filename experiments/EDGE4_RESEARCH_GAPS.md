@@ -202,3 +202,92 @@ Marked by the operator as questions to return to, not started:
 
 - **Literature for EDG_006/EDG_007.** Multilevel SAT local search (Walshaw and successors): has anyone ablated the coarsening against matched restarts? Does multilevel change the growth rate or only the constant? A prior answer would sharpen EDG_007's falsifier before it runs.
 - **EDG_005 status.** The October 2026 subexponential #3-SAT claims. Has the working group certified the formal statement, the stronger bound, or neither? EDG_005's method stays the one to use: append-only log, earlier entries never edited.
+
+---
+
+## Note 2026-12-29: the EDG_006/EDG_007 literature read (Perplexity, GLM 5.3)
+
+Reading the held literature question above. Read in full:
+Walshaw's multilevel refinement paper (2001/2004, GPP/TSP/colouring)
+([full text](https://chriswalshaw.co.uk/papers/fulltext/WalshawTR7301.pdf));
+Bouhmala and Cai's multilevel GSAT chapter, 2008
+([full text](https://cdn.intechopen.com/pdfs/5849/InTech-A_multilevel_greedy_algorithm_for_the_satisfiability_problem.pdf));
+Bouhmala's multilevel memetic paper, 2011
+([full text](http://www.dline.info/jic/fulltext/v2n4/4.pdf));
+Bouhmala's 2014 variable-neighbourhood WalkSAT paper. Abstract
+level only, full text unreachable: Rostoker and Dabrowski's 2005
+multilevel SLS tech report
+([abstract](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=c04cd5d51e1566b710435e4ac0cd248422de743d))
+and Bouhmala's 2015 multilevel WalkSAT / learning-automata paper
+(paywalled). Claims below that lean on those two are marked
+abstract-only.
+
+**Coarsening against matched restarts or cycled annealing.** Not
+found in the papers read in full; also not found as an ablation in
+the two abstract-only papers. The closest is Walshaw, who compares
+multilevel chained Lin-Kernighan against plain chained
+Lin-Kernighan with intensity scaled so runtimes match —
+budget-matching, not schedule-matching, and the control still
+runs the same chained local search, not restarts on the multilevel
+cycle schedule (79 TSP instances, 1,000 to 1,000,000 vertices).
+Walshaw calls chained local optimisation "a form of accelerated
+simulated annealing" (his description of Martin, Otto and Felten's
+chained local optimisation, not of multilevel refinement) but
+never tests that interpretation. Bouhmala and Cai's MLVGSAT
+compares only against plain GSAT at equal wall-clock, and its own
+algorithm restarts the whole coarsen-refine round when the finest
+level fails, so restarts and coarsening are confounded exactly as
+in this engine (SATLIB random 3-SAT f600/f1000/f2000, graph
+colouring, logistics, blocksworld, quasigroup; 116 to 8,704
+variables; 100 runs, 300 s). The memetic line does the same,
+MLVMA versus single-level MA at equal runtime (BMC hardware
+3,628 to 63,624 variables; quasigroup 343 to 2,197; 50 runs), with
+no comparison across matching schemes. The nearest thing to
+coarsening losing to restart-based search is Rostoker and
+Dabrowski [abstract-only], whose structure-based
+(unit-propagation) coarsening was outperformed by SAPS, zChaff and
+Satz — a comparison across different solvers, not a
+matched-schedule ablation. A 2026 MAX-CUT coarsening paper
+([arXiv 2610.19043](https://arxiv.org/abs/2610.19043)) appears to
+test coarsening against restart baselines; not read in full here
+and not checked by the reviewer, so it stays marked unread.
+
+**Growth rate or constant.** Nothing measures a growth exponent.
+Walshaw's claims are per-instance convergence curves, not cost
+versus n. Bouhmala and Cai report that "the larger the instance,
+the higher the difference" in mean excess deviation, and the
+memetic line says the difference increases with larger problems —
+a widening constant-factor gap in solution quality under a time
+cutoff, not first-hit cost as a function of n. EDG_004 has no
+literature prior either way.
+
+**Random versus structure-based matching.** "Random matching"
+names two different schemes in this line, and the earlier draft's
+claim that the whole Bouhmala line got its gains using only
+random matching does not stand as written. In Bouhmala and Cai
+2008, a variable visited in random order pairs with any random
+unmatched variable. In Bouhmala 2011, a variable pairs with a
+randomly chosen unmatched NEIGHBOUR in the clause-interaction
+graph, so that scheme already uses structure. The consistency
+argument for EDG_001 that leaned on the old wording needs this
+correction: this engine's `ml_random` arm (variables shuffled,
+consecutive ones paired — a random unmatched partner over the
+whole set, per `edge4_multilevel.py` and the arms recorded in
+`edge4_multilevel_results.json`) matches the 2008 scheme, not the
+2011 neighbour scheme. Bouhmala 2014 states that "the random
+merging scheme does not exploit" the graph structure; that quote
+was read in the paper's full text on 2026-12-29, but no open link
+to that paper was kept, so the quote is marked unchecked rather
+than linked.
+
+**For EDG_007.** The reading adds no prior that would move the
+pre-registered falsifier, and the falsifier line above is left
+exactly as written. What the reading does add: no paper in this
+line has separated coarsening from the restart schedule, so
+EDG_007's question is open in the papers read, not only on this
+engine.
+
+**Not checked by the reviewer (Claude, 2026-12-29):** the
+Wilcoxon table rows for f600, f1000, f2000 (an image in the
+source; not transcribed here), arXiv 2610.19043, Rostoker and
+Dabrowski's text, and Bouhmala 2014's text. Left marked so.
