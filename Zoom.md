@@ -51,6 +51,12 @@ One pass over two things, as an example `ILLUSTRATIVE`:
 
 ## What the code does today
 
+Note 2026-12-31. The owner `[stated]`:
+
+> "The repo solver was what the past was able to do before within its constraints; not what the reasoning is capable of."
+
+Claude's line beside it: this section records what one solver does, not a bound on the zoom. A gap below is a gap in that code.
+
 Read at main `25ee41e2`, and run on small cases (N = 15 and 143, 2 to 4 sweeps). The solver names its sweeps by ring: its "outward" sweep, inner
 ring to outer, is the zoom in here, and its "inward" sweep is the zoom out.
 
@@ -86,7 +92,7 @@ Found by an outside reader's check of this note (2026-12-31), checked again here
 The next experiment, not run in this solver: hand what each ring found to the next one in both directions, as a lean on the energy rather than a
 write-over, with the start temperature lowered on later sweeps, on factorization only. Keep for each sweep what changed because of it, and
 run the same problems with today's code beside it. Said before running: it can also make things worse, by passing a wrong fine answer back
-up.
+up. Note 2026-12-31: that is an experiment on that solver. Whatever it shows about that solver says nothing about what the zoom can do.
 
 ## Not checked
 
