@@ -1,0 +1,2587 @@
+{
+  "schema": "mandala-computing/zoom-multiscale-control@1.0",
+  "based_on_main_sha": "25ee41e29a9f59e99357591fe11b979bc36eefcf",
+  "total_proposals_per_run": 6000,
+  "n_seeds_per_regime": 20,
+  "holographic_mandala_main_audit": {
+    "graph_coloring_rings": [
+      {
+        "depth": 0,
+        "radius": 1.0,
+        "n_cells": 1,
+        "scale_factor": 4.236068,
+        "projected_scale": 4.236068,
+        "scale_lt_1_reachable": false,
+        "projected_keys": [
+          "_contracted_adjacency",
+          "_contracted_nodes",
+          "_scale",
+          "adjacency",
+          "num_colors",
+          "num_nodes"
+        ]
+      },
+      {
+        "depth": 1,
+        "radius": 1.618034,
+        "n_cells": 2,
+        "scale_factor": 2.618034,
+        "projected_scale": 2.618034,
+        "scale_lt_1_reachable": false,
+        "projected_keys": [
+          "_contracted_adjacency",
+          "_contracted_nodes",
+          "_scale",
+          "adjacency",
+          "num_colors",
+          "num_nodes"
+        ]
+      },
+      {
+        "depth": 2,
+        "radius": 2.618034,
+        "n_cells": 4,
+        "scale_factor": 1.618034,
+        "projected_scale": 1.618034,
+        "scale_lt_1_reachable": false,
+        "projected_keys": [
+          "_contracted_adjacency",
+          "_contracted_nodes",
+          "_scale",
+          "adjacency",
+          "num_colors",
+          "num_nodes"
+        ]
+      },
+      {
+        "depth": 3,
+        "radius": 4.236068,
+        "n_cells": 6,
+        "scale_factor": 1.0,
+        "projected_scale": 1.0,
+        "scale_lt_1_reachable": false,
+        "projected_keys": [
+          "_scale",
+          "adjacency",
+          "num_colors",
+          "num_nodes"
+        ]
+      }
+    ],
+    "first_branch_smoke_scales": [
+      {
+        "depth": 0,
+        "n_cells": 1,
+        "projected_scale": 4.236068,
+        "takes_coarse_else_branch": false
+      },
+      {
+        "depth": 1,
+        "n_cells": 2,
+        "projected_scale": 2.618034,
+        "takes_coarse_else_branch": false
+      },
+      {
+        "depth": 2,
+        "n_cells": 4,
+        "projected_scale": 1.618034,
+        "takes_coarse_else_branch": false
+      },
+      {
+        "depth": 3,
+        "n_cells": 6,
+        "projected_scale": 1.0,
+        "takes_coarse_else_branch": false
+      }
+    ],
+    "all_rings_scale_ge_1": true,
+    "ring_0_cell_count": 1,
+    "energy_call_mutates_entanglement_state": {
+      "energy_call_1": 28.027864,
+      "energy_call_2": 28.027864,
+      "phases_changed_without_state_flip": true,
+      "history_len_before": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "history_len_after_two_calls": [
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "regimes": {
+    "fine_seam_constrained": {
+      "description": "Thin internal fault seams invisible to smooth coarse model dominate the true global ground state (uniform +y beats uniform +x).",
+      "summary_by_arm": {
+        "arm_A_flat_fine": {
+          "n_seeds": 20,
+          "mean_e_true": 33.1831,
+          "sd_e_true": 0.5076,
+          "median_e_true": 33.2216,
+          "min_e_true": 32.2651,
+          "max_e_true": 34.1197,
+          "mean_gap_to_best_uniform": -2.0395,
+          "seeds_within_1_of_best_uniform": 20
+        },
+        "arm_B_oneway_wipe_reheat": {
+          "n_seeds": 20,
+          "mean_e_true": 66.8465,
+          "sd_e_true": 14.1404,
+          "median_e_true": 68.0826,
+          "min_e_true": 46.2414,
+          "max_e_true": 85.7671,
+          "mean_gap_to_best_uniform": 31.624,
+          "seeds_within_1_of_best_uniform": 0
+        },
+        "arm_C_bidir_wipe_reheat": {
+          "n_seeds": 20,
+          "mean_e_true": 57.4204,
+          "sd_e_true": 12.4294,
+          "median_e_true": 57.688,
+          "min_e_true": 35.1325,
+          "max_e_true": 83.2798,
+          "mean_gap_to_best_uniform": 22.1979,
+          "seeds_within_1_of_best_uniform": 1
+        },
+        "arm_D_bidir_lean_cool": {
+          "n_seeds": 20,
+          "mean_e_true": 42.0358,
+          "sd_e_true": 8.1455,
+          "median_e_true": 45.5106,
+          "min_e_true": 32.887,
+          "max_e_true": 58.705,
+          "mean_gap_to_best_uniform": 6.8133,
+          "seeds_within_1_of_best_uniform": 8
+        },
+        "arm_E_bidir_overlean_cool": {
+          "n_seeds": 20,
+          "mean_e_true": 41.2393,
+          "sd_e_true": 8.337,
+          "median_e_true": 45.0962,
+          "min_e_true": 32.2822,
+          "max_e_true": 58.2129,
+          "mean_gap_to_best_uniform": 6.0168,
+          "seeds_within_1_of_best_uniform": 9
+        }
+      },
+      "paired_comparisons": {
+        "D_vs_B": {
+          "comparison": "arm_D_bidir_lean_cool minus arm_B_oneway_wipe_reheat (negative means arm_D_bidir_lean_cool lower energy)",
+          "mean_diff": -24.8107,
+          "sd_diff": 15.4825,
+          "a_better_count": 20,
+          "b_better_count": 0,
+          "tie_count": 0
+        },
+        "D_vs_A": {
+          "comparison": "arm_D_bidir_lean_cool minus arm_A_flat_fine (negative means arm_D_bidir_lean_cool lower energy)",
+          "mean_diff": 8.8528,
+          "sd_diff": 8.09,
+          "a_better_count": 2,
+          "b_better_count": 18,
+          "tie_count": 0
+        },
+        "E_vs_D": {
+          "comparison": "arm_E_bidir_overlean_cool minus arm_D_bidir_lean_cool (negative means arm_E_bidir_overlean_cool lower energy)",
+          "mean_diff": -0.7965,
+          "sd_diff": 5.8395,
+          "a_better_count": 11,
+          "b_better_count": 9,
+          "tie_count": 0
+        },
+        "E_vs_B": {
+          "comparison": "arm_E_bidir_overlean_cool minus arm_B_oneway_wipe_reheat (negative means arm_E_bidir_overlean_cool lower energy)",
+          "mean_diff": -25.6072,
+          "sd_diff": 15.2982,
+          "a_better_count": 20,
+          "b_better_count": 0,
+          "tie_count": 0
+        },
+        "C_vs_B": {
+          "comparison": "arm_C_bidir_wipe_reheat minus arm_B_oneway_wipe_reheat (negative means arm_C_bidir_wipe_reheat lower energy)",
+          "mean_diff": -9.4261,
+          "sd_diff": 19.2374,
+          "a_better_count": 15,
+          "b_better_count": 5,
+          "tie_count": 0
+        },
+        "B_vs_A": {
+          "comparison": "arm_B_oneway_wipe_reheat minus arm_A_flat_fine (negative means arm_B_oneway_wipe_reheat lower energy)",
+          "mean_diff": 33.6635,
+          "sd_diff": 14.1287,
+          "a_better_count": 0,
+          "b_better_count": 20,
+          "tie_count": 0
+        }
+      },
+      "per_seed": {
+        "arm_A_flat_fine": [
+          {
+            "seed": 0,
+            "e_true_final": 32.3465,
+            "gap_to_best_uniform": -1.8529,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "flat_fine",
+                "proposals": 6000,
+                "accepted": 1498,
+                "zoom_diff": {
+                  "e_true_actual": 32.3465,
+                  "e_true_if_coarse_obeyed": 34.1995,
+                  "fine_gain_over_coarse_projection": 1.8529,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.85 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 32.4279,
+            "gap_to_best_uniform": -2.1058,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 33.4167,
+            "gap_to_best_uniform": -2.4817,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 33.761,
+            "gap_to_best_uniform": -1.9729,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 33.1577,
+            "gap_to_best_uniform": -2.4746,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 33.3686,
+            "gap_to_best_uniform": -2.3076,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 32.9466,
+            "gap_to_best_uniform": -2.2338,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 32.8854,
+            "gap_to_best_uniform": -2.4978,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 32.5803,
+            "gap_to_best_uniform": -2.1388,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 33.1903,
+            "gap_to_best_uniform": -1.6429,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 32.9943,
+            "gap_to_best_uniform": -1.33,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 34.1197,
+            "gap_to_best_uniform": -1.2205,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 32.9697,
+            "gap_to_best_uniform": -2.4764,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 33.5684,
+            "gap_to_best_uniform": -2.0925,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 33.6963,
+            "gap_to_best_uniform": -1.5111,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 33.4615,
+            "gap_to_best_uniform": -2.2741,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 33.6816,
+            "gap_to_best_uniform": -1.9877,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 32.2651,
+            "gap_to_best_uniform": -1.7447,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 33.2528,
+            "gap_to_best_uniform": -2.8522,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 33.5707,
+            "gap_to_best_uniform": -1.5916,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_B_oneway_wipe_reheat": [
+          {
+            "seed": 0,
+            "e_true_final": 65.351,
+            "gap_to_best_uniform": 31.1515,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 185.9523,
+                "e_true_after": 78.4387,
+                "delta_e_true": -107.5136,
+                "zoom_diff": {
+                  "e_true_actual": 78.4387,
+                  "e_true_if_coarse_obeyed": 82.9332,
+                  "fine_gain_over_coarse_projection": 4.4945,
+                  "coarse_quad_mismatch": 0.25,
+                  "fine_quad_mismatch": 0.0938,
+                  "seam_site_disagreement_with_coarse": 0.375,
+                  "bulk_site_disagreement_with_coarse": 0.2917,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.250 vs fine mismatch=0.094)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.375 (bulk divergence=0.292); coarse projection costs +4.49 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 78.4387,
+                "e_true_after": 51.2061,
+                "delta_e_true": -27.2326,
+                "zoom_diff": {
+                  "e_true_actual": 51.2061,
+                  "e_true_if_coarse_obeyed": 61.506,
+                  "fine_gain_over_coarse_projection": 10.3,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0156,
+                  "seam_site_disagreement_with_coarse": 0.5,
+                  "bulk_site_disagreement_with_coarse": 0.4896,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.016)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.500 (bulk divergence=0.490); coarse projection costs +10.30 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 51.2061,
+                "e_true_after": 83.7274,
+                "delta_e_true": 32.5213,
+                "zoom_diff": {
+                  "e_true_actual": 83.7274,
+                  "e_true_if_coarse_obeyed": 61.1053,
+                  "fine_gain_over_coarse_projection": -22.6221,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.1719,
+                  "seam_site_disagreement_with_coarse": 0.1875,
+                  "bulk_site_disagreement_with_coarse": 0.0625,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.172)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.188 (bulk divergence=0.063); coarse projection costs -22.62 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 83.7274,
+                "e_true_after": 65.351,
+                "delta_e_true": -18.3765,
+                "zoom_diff": {
+                  "e_true_actual": 65.351,
+                  "e_true_if_coarse_obeyed": 60.4891,
+                  "fine_gain_over_coarse_projection": -4.8618,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0312,
+                  "seam_site_disagreement_with_coarse": 0.0312,
+                  "bulk_site_disagreement_with_coarse": 0.0208,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.031)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.031 (bulk divergence=0.021); coarse projection costs -4.86 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 64.449,
+            "gap_to_best_uniform": 29.9152,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 83.5191,
+            "gap_to_best_uniform": 47.6206,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 67.9006,
+            "gap_to_best_uniform": 32.1667,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 76.7336,
+            "gap_to_best_uniform": 41.1013,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 46.7716,
+            "gap_to_best_uniform": 11.0954,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 85.7671,
+            "gap_to_best_uniform": 50.5868,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 46.4237,
+            "gap_to_best_uniform": 11.0405,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 82.7938,
+            "gap_to_best_uniform": 48.0747,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 47.6813,
+            "gap_to_best_uniform": 12.8481,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 83.9789,
+            "gap_to_best_uniform": 49.6545,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 79.4976,
+            "gap_to_best_uniform": 44.1574,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 68.3153,
+            "gap_to_best_uniform": 32.8692,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 46.2414,
+            "gap_to_best_uniform": 10.5805,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 58.714,
+            "gap_to_best_uniform": 23.5067,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 79.9233,
+            "gap_to_best_uniform": 44.1877,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 76.5435,
+            "gap_to_best_uniform": 40.8742,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 60.0532,
+            "gap_to_best_uniform": 26.0434,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 48.0078,
+            "gap_to_best_uniform": 11.9028,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 68.2646,
+            "gap_to_best_uniform": 33.1023,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_C_bidir_wipe_reheat": [
+          {
+            "seed": 0,
+            "e_true_final": 56.7476,
+            "gap_to_best_uniform": 22.5481,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 185.9523,
+                "e_true_after": 78.4387,
+                "delta_e_true": -107.5136,
+                "zoom_diff": {
+                  "e_true_actual": 78.4387,
+                  "e_true_if_coarse_obeyed": 82.9332,
+                  "fine_gain_over_coarse_projection": 4.4945,
+                  "coarse_quad_mismatch": 0.25,
+                  "fine_quad_mismatch": 0.0938,
+                  "seam_site_disagreement_with_coarse": 0.375,
+                  "bulk_site_disagreement_with_coarse": 0.2917,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.250 vs fine mismatch=0.094)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.375 (bulk divergence=0.292); coarse projection costs +4.49 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 78.4387,
+                "e_true_after": 51.2061,
+                "delta_e_true": -27.2326,
+                "zoom_diff": {
+                  "e_true_actual": 51.2061,
+                  "e_true_if_coarse_obeyed": 48.4896,
+                  "fine_gain_over_coarse_projection": -2.7165,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0156,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0104,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.016)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.010); coarse projection costs -2.72 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 51.2061,
+                "e_true_after": 56.4966,
+                "delta_e_true": 5.2905,
+                "zoom_diff": {
+                  "e_true_actual": 56.4966,
+                  "e_true_if_coarse_obeyed": 47.1421,
+                  "fine_gain_over_coarse_projection": -9.3545,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0469,
+                  "seam_site_disagreement_with_coarse": 0.9375,
+                  "bulk_site_disagreement_with_coarse": 0.9896,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.047)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.938 (bulk divergence=0.990); coarse projection costs -9.35 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 56.4966,
+                "e_true_after": 56.7476,
+                "delta_e_true": 0.2509,
+                "zoom_diff": {
+                  "e_true_actual": 56.7476,
+                  "e_true_if_coarse_obeyed": 60.751,
+                  "fine_gain_over_coarse_projection": 4.0034,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0469,
+                  "seam_site_disagreement_with_coarse": 0.5313,
+                  "bulk_site_disagreement_with_coarse": 0.5,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.047)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.531 (bulk divergence=0.500); coarse projection costs +4.00 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 37.9754,
+            "gap_to_best_uniform": 3.4417,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 35.1325,
+            "gap_to_best_uniform": -0.766,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 70.4477,
+            "gap_to_best_uniform": 34.7138,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 70.7518,
+            "gap_to_best_uniform": 35.1195,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 46.1328,
+            "gap_to_best_uniform": 10.4566,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 64.6629,
+            "gap_to_best_uniform": 29.4825,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 59.1294,
+            "gap_to_best_uniform": 23.7461,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 49.9525,
+            "gap_to_best_uniform": 15.2334,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 46.6111,
+            "gap_to_best_uniform": 11.7779,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 68.8661,
+            "gap_to_best_uniform": 34.5417,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 50.3456,
+            "gap_to_best_uniform": 15.0054,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 47.2652,
+            "gap_to_best_uniform": 11.8191,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 83.2798,
+            "gap_to_best_uniform": 47.6189,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 64.9006,
+            "gap_to_best_uniform": 29.6933,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 71.795,
+            "gap_to_best_uniform": 36.0594,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 47.0134,
+            "gap_to_best_uniform": 11.3442,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 58.6283,
+            "gap_to_best_uniform": 24.6186,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 55.9068,
+            "gap_to_best_uniform": 19.8018,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 62.8644,
+            "gap_to_best_uniform": 27.7021,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_D_bidir_lean_cool": [
+          {
+            "seed": 0,
+            "e_true_final": 32.9562,
+            "gap_to_best_uniform": -1.2432,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.1,
+                "e_true_before": 185.9523,
+                "e_true_after": 60.6174,
+                "delta_e_true": -125.3349,
+                "zoom_diff": {
+                  "e_true_actual": 60.6174,
+                  "e_true_if_coarse_obeyed": 82.9332,
+                  "fine_gain_over_coarse_projection": 22.3158,
+                  "coarse_quad_mismatch": 0.25,
+                  "fine_quad_mismatch": 0.1719,
+                  "seam_site_disagreement_with_coarse": 0.8438,
+                  "bulk_site_disagreement_with_coarse": 0.75,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.250 vs fine mismatch=0.172)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.844 (bulk divergence=0.750); coarse projection costs +22.32 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 1.65,
+                "t_end": 0.065,
+                "e_true_before": 60.6174,
+                "e_true_after": 39.9309,
+                "delta_e_true": -20.6865,
+                "zoom_diff": {
+                  "e_true_actual": 39.9309,
+                  "e_true_if_coarse_obeyed": 48.0053,
+                  "fine_gain_over_coarse_projection": 8.0744,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0312,
+                  "seam_site_disagreement_with_coarse": 0.5,
+                  "bulk_site_disagreement_with_coarse": 0.4792,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.031)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.500 (bulk divergence=0.479); coarse projection costs +8.07 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 0.9075,
+                "t_end": 0.0423,
+                "e_true_before": 39.9309,
+                "e_true_after": 32.8409,
+                "delta_e_true": -7.09,
+                "zoom_diff": {
+                  "e_true_actual": 32.8409,
+                  "e_true_if_coarse_obeyed": 33.8148,
+                  "fine_gain_over_coarse_projection": 0.9739,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +0.97 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 0.4991,
+                "t_end": 0.03,
+                "e_true_before": 32.8409,
+                "e_true_after": 32.9562,
+                "delta_e_true": 0.1153,
+                "zoom_diff": {
+                  "e_true_actual": 32.9562,
+                  "e_true_if_coarse_obeyed": 33.8148,
+                  "fine_gain_over_coarse_projection": 0.8586,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +0.86 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 56.2538,
+            "gap_to_best_uniform": 21.72,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 44.2878,
+            "gap_to_best_uniform": 8.3893,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 33.7786,
+            "gap_to_best_uniform": -1.9553,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 33.1015,
+            "gap_to_best_uniform": -2.5308,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 33.4277,
+            "gap_to_best_uniform": -2.2485,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 32.887,
+            "gap_to_best_uniform": -2.2933,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 33.4157,
+            "gap_to_best_uniform": -1.9676,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 32.8943,
+            "gap_to_best_uniform": -1.8249,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 47.1371,
+            "gap_to_best_uniform": 12.3039,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 45.5679,
+            "gap_to_best_uniform": 11.2436,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 46.4465,
+            "gap_to_best_uniform": 11.1063,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 45.4533,
+            "gap_to_best_uniform": 10.0071,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 45.9476,
+            "gap_to_best_uniform": 10.2867,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 45.9635,
+            "gap_to_best_uniform": 10.7561,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 58.705,
+            "gap_to_best_uniform": 22.9694,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 46.0955,
+            "gap_to_best_uniform": 10.4262,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 46.8355,
+            "gap_to_best_uniform": 12.8258,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 33.4809,
+            "gap_to_best_uniform": -2.6241,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 46.0808,
+            "gap_to_best_uniform": 10.9185,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_E_bidir_overlean_cool": [
+          {
+            "seed": 0,
+            "e_true_final": 32.2822,
+            "gap_to_best_uniform": -1.9173,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.1,
+                "e_true_before": 185.9523,
+                "e_true_after": 60.6174,
+                "delta_e_true": -125.3349,
+                "zoom_diff": {
+                  "e_true_actual": 60.6174,
+                  "e_true_if_coarse_obeyed": 82.9332,
+                  "fine_gain_over_coarse_projection": 22.3158,
+                  "coarse_quad_mismatch": 0.25,
+                  "fine_quad_mismatch": 0.1719,
+                  "seam_site_disagreement_with_coarse": 0.8438,
+                  "bulk_site_disagreement_with_coarse": 0.75,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.250 vs fine mismatch=0.172)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.844 (bulk divergence=0.750); coarse projection costs +22.32 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 1.65,
+                "t_end": 0.065,
+                "e_true_before": 60.6174,
+                "e_true_after": 39.9309,
+                "delta_e_true": -20.6865,
+                "zoom_diff": {
+                  "e_true_actual": 39.9309,
+                  "e_true_if_coarse_obeyed": 33.8968,
+                  "fine_gain_over_coarse_projection": -6.0341,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0312,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0208,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.031)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.021); coarse projection costs -6.03 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 0.9075,
+                "t_end": 0.0423,
+                "e_true_before": 39.9309,
+                "e_true_after": 32.4356,
+                "delta_e_true": -7.4953,
+                "zoom_diff": {
+                  "e_true_actual": 32.4356,
+                  "e_true_if_coarse_obeyed": 33.8968,
+                  "fine_gain_over_coarse_projection": 1.4612,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.46 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 0.4991,
+                "t_end": 0.03,
+                "e_true_before": 32.4356,
+                "e_true_after": 32.2822,
+                "delta_e_true": -0.1534,
+                "zoom_diff": {
+                  "e_true_actual": 32.2822,
+                  "e_true_if_coarse_obeyed": 33.8968,
+                  "fine_gain_over_coarse_projection": 1.6146,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.61 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 32.6047,
+            "gap_to_best_uniform": -1.9291,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 44.5425,
+            "gap_to_best_uniform": 8.644,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 33.4955,
+            "gap_to_best_uniform": -2.2384,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 33.3052,
+            "gap_to_best_uniform": -2.3271,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 33.102,
+            "gap_to_best_uniform": -2.5742,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 32.8781,
+            "gap_to_best_uniform": -2.3022,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 32.8593,
+            "gap_to_best_uniform": -2.5239,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 32.4821,
+            "gap_to_best_uniform": -2.237,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 46.5393,
+            "gap_to_best_uniform": 11.7061,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 45.7314,
+            "gap_to_best_uniform": 11.4071,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 46.2524,
+            "gap_to_best_uniform": 10.9122,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 55.392,
+            "gap_to_best_uniform": 19.9459,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 46.0748,
+            "gap_to_best_uniform": 10.4139,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 46.1922,
+            "gap_to_best_uniform": 10.9848,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 58.2129,
+            "gap_to_best_uniform": 22.4772,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 45.65,
+            "gap_to_best_uniform": 9.9807,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 46.9087,
+            "gap_to_best_uniform": 12.8989,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 33.612,
+            "gap_to_best_uniform": -2.493,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 46.6687,
+            "gap_to_best_uniform": 11.5064,
+            "proposals_used": 6000
+          }
+        ]
+      }
+    },
+    "deceptive_fine_traps": {
+      "description": "Pre-registered harm control: thin local traps favor +y while true global ground state is uniform +x. Tests whether fine-to-coarse hand-off can hurt.",
+      "summary_by_arm": {
+        "arm_A_flat_fine": {
+          "n_seeds": 20,
+          "mean_e_true": 32.4374,
+          "sd_e_true": 4.5202,
+          "median_e_true": 31.632,
+          "min_e_true": 30.298,
+          "max_e_true": 51.488,
+          "mean_gap_to_best_uniform": -1.1838,
+          "seeds_within_1_of_best_uniform": 19
+        },
+        "arm_B_oneway_wipe_reheat": {
+          "n_seeds": 20,
+          "mean_e_true": 36.6682,
+          "sd_e_true": 4.4354,
+          "median_e_true": 35.9909,
+          "min_e_true": 31.5125,
+          "max_e_true": 45.3935,
+          "mean_gap_to_best_uniform": 3.047,
+          "seeds_within_1_of_best_uniform": 7
+        },
+        "arm_C_bidir_wipe_reheat": {
+          "n_seeds": 20,
+          "mean_e_true": 36.9568,
+          "sd_e_true": 4.4451,
+          "median_e_true": 36.1915,
+          "min_e_true": 32.2609,
+          "max_e_true": 50.7888,
+          "mean_gap_to_best_uniform": 3.3356,
+          "seeds_within_1_of_best_uniform": 6
+        },
+        "arm_D_bidir_lean_cool": {
+          "n_seeds": 20,
+          "mean_e_true": 31.6321,
+          "sd_e_true": 0.4678,
+          "median_e_true": 31.5811,
+          "min_e_true": 30.7512,
+          "max_e_true": 32.6226,
+          "mean_gap_to_best_uniform": -1.9891,
+          "seeds_within_1_of_best_uniform": 20
+        },
+        "arm_E_bidir_overlean_cool": {
+          "n_seeds": 20,
+          "mean_e_true": 31.5113,
+          "sd_e_true": 0.5041,
+          "median_e_true": 31.7019,
+          "min_e_true": 30.4737,
+          "max_e_true": 32.1147,
+          "mean_gap_to_best_uniform": -2.1099,
+          "seeds_within_1_of_best_uniform": 20
+        }
+      },
+      "paired_comparisons": {
+        "D_vs_B": {
+          "comparison": "arm_D_bidir_lean_cool minus arm_B_oneway_wipe_reheat (negative means arm_D_bidir_lean_cool lower energy)",
+          "mean_diff": -5.0361,
+          "sd_diff": 4.5243,
+          "a_better_count": 20,
+          "b_better_count": 0,
+          "tie_count": 0
+        },
+        "D_vs_A": {
+          "comparison": "arm_D_bidir_lean_cool minus arm_A_flat_fine (negative means arm_D_bidir_lean_cool lower energy)",
+          "mean_diff": -0.8053,
+          "sd_diff": 4.5122,
+          "a_better_count": 8,
+          "b_better_count": 12,
+          "tie_count": 0
+        },
+        "E_vs_D": {
+          "comparison": "arm_E_bidir_overlean_cool minus arm_D_bidir_lean_cool (negative means arm_E_bidir_overlean_cool lower energy)",
+          "mean_diff": -0.1207,
+          "sd_diff": 0.3326,
+          "a_better_count": 11,
+          "b_better_count": 7,
+          "tie_count": 2
+        },
+        "E_vs_B": {
+          "comparison": "arm_E_bidir_overlean_cool minus arm_B_oneway_wipe_reheat (negative means arm_E_bidir_overlean_cool lower energy)",
+          "mean_diff": -5.1568,
+          "sd_diff": 4.4959,
+          "a_better_count": 20,
+          "b_better_count": 0,
+          "tie_count": 0
+        },
+        "C_vs_B": {
+          "comparison": "arm_C_bidir_wipe_reheat minus arm_B_oneway_wipe_reheat (negative means arm_C_bidir_wipe_reheat lower energy)",
+          "mean_diff": 0.2886,
+          "sd_diff": 6.7208,
+          "a_better_count": 10,
+          "b_better_count": 10,
+          "tie_count": 0
+        },
+        "B_vs_A": {
+          "comparison": "arm_B_oneway_wipe_reheat minus arm_A_flat_fine (negative means arm_B_oneway_wipe_reheat lower energy)",
+          "mean_diff": 4.2308,
+          "sd_diff": 4.967,
+          "a_better_count": 1,
+          "b_better_count": 19,
+          "tie_count": 0
+        }
+      },
+      "per_seed": {
+        "arm_A_flat_fine": [
+          {
+            "seed": 0,
+            "e_true_final": 31.6115,
+            "gap_to_best_uniform": -2.6946,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "flat_fine",
+                "proposals": 6000,
+                "accepted": 1638,
+                "zoom_diff": {
+                  "e_true_actual": 31.6115,
+                  "e_true_if_coarse_obeyed": 33.3351,
+                  "fine_gain_over_coarse_projection": 1.7236,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.72 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 31.6525,
+            "gap_to_best_uniform": -1.804,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 30.9863,
+            "gap_to_best_uniform": -2.189,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 31.3516,
+            "gap_to_best_uniform": -2.3672,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 31.0326,
+            "gap_to_best_uniform": -2.2174,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 31.7261,
+            "gap_to_best_uniform": -1.6874,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 31.7947,
+            "gap_to_best_uniform": -1.894,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 31.334,
+            "gap_to_best_uniform": -1.8736,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 31.7651,
+            "gap_to_best_uniform": -2.8931,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 30.4535,
+            "gap_to_best_uniform": -2.9588,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 30.298,
+            "gap_to_best_uniform": -1.6982,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 32.1713,
+            "gap_to_best_uniform": -1.2965,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 32.2732,
+            "gap_to_best_uniform": -1.3096,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 31.7635,
+            "gap_to_best_uniform": -1.9573,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 32.3783,
+            "gap_to_best_uniform": -1.5702,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 30.9952,
+            "gap_to_best_uniform": -3.1362,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 30.8243,
+            "gap_to_best_uniform": -1.8286,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 31.8394,
+            "gap_to_best_uniform": -2.3799,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 51.488,
+            "gap_to_best_uniform": 16.7476,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 31.0086,
+            "gap_to_best_uniform": -2.6684,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_B_oneway_wipe_reheat": [
+          {
+            "seed": 0,
+            "e_true_final": 31.8554,
+            "gap_to_best_uniform": -2.4507,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 110.2143,
+                "e_true_after": 33.099,
+                "delta_e_true": -77.1154,
+                "zoom_diff": {
+                  "e_true_actual": 33.099,
+                  "e_true_if_coarse_obeyed": 33.0732,
+                  "fine_gain_over_coarse_projection": -0.0257,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs -0.03 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 33.099,
+                "e_true_after": 35.2482,
+                "delta_e_true": 2.1492,
+                "zoom_diff": {
+                  "e_true_actual": 35.2482,
+                  "e_true_if_coarse_obeyed": 33.3351,
+                  "fine_gain_over_coarse_projection": -1.9131,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0156,
+                  "seam_site_disagreement_with_coarse": 0.0312,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.016)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.031 (bulk divergence=0.000); coarse projection costs -1.91 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 35.2482,
+                "e_true_after": 35.9597,
+                "delta_e_true": 0.7115,
+                "zoom_diff": {
+                  "e_true_actual": 35.9597,
+                  "e_true_if_coarse_obeyed": 33.7204,
+                  "fine_gain_over_coarse_projection": -2.2393,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0156,
+                  "seam_site_disagreement_with_coarse": 0.0312,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.016)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.031 (bulk divergence=0.000); coarse projection costs -2.24 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 35.9597,
+                "e_true_after": 31.8554,
+                "delta_e_true": -4.1044,
+                "zoom_diff": {
+                  "e_true_actual": 31.8554,
+                  "e_true_if_coarse_obeyed": 33.474,
+                  "fine_gain_over_coarse_projection": 1.6186,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.62 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 33.2848,
+            "gap_to_best_uniform": -0.1717,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 31.5125,
+            "gap_to_best_uniform": -1.6628,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 36.1127,
+            "gap_to_best_uniform": 2.3939,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 33.3762,
+            "gap_to_best_uniform": 0.1262,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 35.505,
+            "gap_to_best_uniform": 2.0915,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 36.3211,
+            "gap_to_best_uniform": 2.6325,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 32.3469,
+            "gap_to_best_uniform": -0.8607,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 36.8627,
+            "gap_to_best_uniform": 2.2045,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 35.3744,
+            "gap_to_best_uniform": 1.9622,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 41.1013,
+            "gap_to_best_uniform": 9.105,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 45.3935,
+            "gap_to_best_uniform": 11.9257,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 35.8998,
+            "gap_to_best_uniform": 2.317,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 36.0821,
+            "gap_to_best_uniform": 2.3613,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 36.2806,
+            "gap_to_best_uniform": 2.3322,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 32.6375,
+            "gap_to_best_uniform": -1.4939,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 44.7936,
+            "gap_to_best_uniform": 12.1406,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 32.5563,
+            "gap_to_best_uniform": -1.6629,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 44.1549,
+            "gap_to_best_uniform": 9.4146,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 41.9122,
+            "gap_to_best_uniform": 8.2351,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_C_bidir_wipe_reheat": [
+          {
+            "seed": 0,
+            "e_true_final": 42.2563,
+            "gap_to_best_uniform": 7.9502,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 110.2143,
+                "e_true_after": 33.099,
+                "delta_e_true": -77.1154,
+                "zoom_diff": {
+                  "e_true_actual": 33.099,
+                  "e_true_if_coarse_obeyed": 33.0732,
+                  "fine_gain_over_coarse_projection": -0.0257,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs -0.03 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 33.099,
+                "e_true_after": 35.2482,
+                "delta_e_true": 2.1492,
+                "zoom_diff": {
+                  "e_true_actual": 35.2482,
+                  "e_true_if_coarse_obeyed": 33.474,
+                  "fine_gain_over_coarse_projection": -1.7742,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0156,
+                  "seam_site_disagreement_with_coarse": 0.0313,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.016)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.031 (bulk divergence=0.000); coarse projection costs -1.77 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 35.2482,
+                "e_true_after": 38.5218,
+                "delta_e_true": 3.2736,
+                "zoom_diff": {
+                  "e_true_actual": 38.5218,
+                  "e_true_if_coarse_obeyed": 33.0732,
+                  "fine_gain_over_coarse_projection": -5.4486,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0313,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0208,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.031)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.021); coarse projection costs -5.45 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 3.0,
+                "t_end": 0.08,
+                "e_true_before": 38.5218,
+                "e_true_after": 42.2563,
+                "delta_e_true": 3.7344,
+                "zoom_diff": {
+                  "e_true_actual": 42.2563,
+                  "e_true_if_coarse_obeyed": 54.2047,
+                  "fine_gain_over_coarse_projection": 11.9485,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0312,
+                  "seam_site_disagreement_with_coarse": 0.375,
+                  "bulk_site_disagreement_with_coarse": 0.5,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.031)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.375 (bulk divergence=0.500); coarse projection costs +11.95 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 39.357,
+            "gap_to_best_uniform": 5.9005,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 32.5386,
+            "gap_to_best_uniform": -0.6367,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 38.8689,
+            "gap_to_best_uniform": 5.1501,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 39.9064,
+            "gap_to_best_uniform": 6.6564,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 32.9145,
+            "gap_to_best_uniform": -0.499,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 36.358,
+            "gap_to_best_uniform": 2.6693,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 38.1531,
+            "gap_to_best_uniform": 4.9454,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 32.2609,
+            "gap_to_best_uniform": -2.3973,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 34.4756,
+            "gap_to_best_uniform": 1.0634,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 35.657,
+            "gap_to_best_uniform": 3.6608,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 38.7266,
+            "gap_to_best_uniform": 5.2587,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 32.2674,
+            "gap_to_best_uniform": -1.3154,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 50.7888,
+            "gap_to_best_uniform": 17.068,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 33.1103,
+            "gap_to_best_uniform": -0.8381,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 38.9473,
+            "gap_to_best_uniform": 4.816,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 35.3815,
+            "gap_to_best_uniform": 2.7285,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 36.0249,
+            "gap_to_best_uniform": 1.8057,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 32.4672,
+            "gap_to_best_uniform": -2.2731,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 38.6748,
+            "gap_to_best_uniform": 4.9977,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_D_bidir_lean_cool": [
+          {
+            "seed": 0,
+            "e_true_final": 31.8078,
+            "gap_to_best_uniform": -2.4982,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.1,
+                "e_true_before": 110.2143,
+                "e_true_after": 54.106,
+                "delta_e_true": -56.1083,
+                "zoom_diff": {
+                  "e_true_actual": 54.106,
+                  "e_true_if_coarse_obeyed": 33.6434,
+                  "fine_gain_over_coarse_projection": -20.4626,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0938,
+                  "seam_site_disagreement_with_coarse": 0.125,
+                  "bulk_site_disagreement_with_coarse": 0.0521,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.094)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.125 (bulk divergence=0.052); coarse projection costs -20.46 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 1.65,
+                "t_end": 0.065,
+                "e_true_before": 54.106,
+                "e_true_after": 32.5639,
+                "delta_e_true": -21.5421,
+                "zoom_diff": {
+                  "e_true_actual": 32.5639,
+                  "e_true_if_coarse_obeyed": 33.0732,
+                  "fine_gain_over_coarse_projection": 0.5094,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +0.51 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 0.9075,
+                "t_end": 0.0423,
+                "e_true_before": 32.5639,
+                "e_true_after": 31.9216,
+                "delta_e_true": -0.6423,
+                "zoom_diff": {
+                  "e_true_actual": 31.9216,
+                  "e_true_if_coarse_obeyed": 33.6434,
+                  "fine_gain_over_coarse_projection": 1.7218,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.72 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 0.4991,
+                "t_end": 0.03,
+                "e_true_before": 31.9216,
+                "e_true_after": 31.8078,
+                "delta_e_true": -0.1138,
+                "zoom_diff": {
+                  "e_true_actual": 31.8078,
+                  "e_true_if_coarse_obeyed": 33.8593,
+                  "fine_gain_over_coarse_projection": 2.0515,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +2.05 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 32.0565,
+            "gap_to_best_uniform": -1.4,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 31.4742,
+            "gap_to_best_uniform": -1.7011,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 31.1116,
+            "gap_to_best_uniform": -2.6072,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 31.2387,
+            "gap_to_best_uniform": -2.0113,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 32.4387,
+            "gap_to_best_uniform": -0.9748,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 32.024,
+            "gap_to_best_uniform": -1.6646,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 31.3198,
+            "gap_to_best_uniform": -1.8878,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 31.7148,
+            "gap_to_best_uniform": -2.9434,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 31.3596,
+            "gap_to_best_uniform": -2.0526,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 30.7512,
+            "gap_to_best_uniform": -1.2451,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 31.9794,
+            "gap_to_best_uniform": -1.4885,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 32.091,
+            "gap_to_best_uniform": -1.4918,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 31.6915,
+            "gap_to_best_uniform": -2.0293,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 32.6226,
+            "gap_to_best_uniform": -1.3258,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 31.3165,
+            "gap_to_best_uniform": -2.8149,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 31.1694,
+            "gap_to_best_uniform": -1.4835,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 31.6035,
+            "gap_to_best_uniform": -2.6157,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 31.5587,
+            "gap_to_best_uniform": -3.1817,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 31.312,
+            "gap_to_best_uniform": -2.3651,
+            "proposals_used": 6000
+          }
+        ],
+        "arm_E_bidir_overlean_cool": [
+          {
+            "seed": 0,
+            "e_true_final": 31.7625,
+            "gap_to_best_uniform": -2.5435,
+            "proposals_used": 6000,
+            "sweep_logs": [
+              {
+                "sweep": 0,
+                "direction": "outward",
+                "t_start": 3.0,
+                "t_end": 0.1,
+                "e_true_before": 110.2143,
+                "e_true_after": 54.106,
+                "delta_e_true": -56.1083,
+                "zoom_diff": {
+                  "e_true_actual": 54.106,
+                  "e_true_if_coarse_obeyed": 33.6434,
+                  "fine_gain_over_coarse_projection": -20.4626,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0938,
+                  "seam_site_disagreement_with_coarse": 0.125,
+                  "bulk_site_disagreement_with_coarse": 0.0521,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.094)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.125 (bulk divergence=0.052); coarse projection costs -20.46 relative to fine"
+                }
+              },
+              {
+                "sweep": 1,
+                "direction": "inward",
+                "t_start": 1.65,
+                "t_end": 0.065,
+                "e_true_before": 54.106,
+                "e_true_after": 32.5639,
+                "delta_e_true": -21.5421,
+                "zoom_diff": {
+                  "e_true_actual": 32.5639,
+                  "e_true_if_coarse_obeyed": 33.6434,
+                  "fine_gain_over_coarse_projection": 1.0795,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.08 relative to fine"
+                }
+              },
+              {
+                "sweep": 2,
+                "direction": "outward",
+                "t_start": 0.9075,
+                "t_end": 0.0423,
+                "e_true_before": 32.5639,
+                "e_true_after": 31.8057,
+                "delta_e_true": -0.7582,
+                "zoom_diff": {
+                  "e_true_actual": 31.8057,
+                  "e_true_if_coarse_obeyed": 33.6434,
+                  "fine_gain_over_coarse_projection": 1.8377,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.84 relative to fine"
+                }
+              },
+              {
+                "sweep": 3,
+                "direction": "inward",
+                "t_start": 0.4991,
+                "t_end": 0.03,
+                "e_true_before": 31.8057,
+                "e_true_after": 31.7625,
+                "delta_e_true": -0.0432,
+                "zoom_diff": {
+                  "e_true_actual": 31.7625,
+                  "e_true_if_coarse_obeyed": 33.7359,
+                  "fine_gain_over_coarse_projection": 1.9733,
+                  "coarse_quad_mismatch": 0.0,
+                  "fine_quad_mismatch": 0.0,
+                  "seam_site_disagreement_with_coarse": 0.0,
+                  "bulk_site_disagreement_with_coarse": 0.0,
+                  "what_coarse_saw_fine_missed": "global quadrant alignment (coarse mismatch=0.000 vs fine mismatch=0.000)",
+                  "what_fine_saw_coarse_missed": "thin seam sites diverged from coarse by 0.000 (bulk divergence=0.000); coarse projection costs +1.97 relative to fine"
+                }
+              }
+            ]
+          },
+          {
+            "seed": 1,
+            "e_true_final": 31.8528,
+            "gap_to_best_uniform": -1.6037,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 2,
+            "e_true_final": 31.3503,
+            "gap_to_best_uniform": -1.825,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 3,
+            "e_true_final": 31.3288,
+            "gap_to_best_uniform": -2.39,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 4,
+            "e_true_final": 30.4737,
+            "gap_to_best_uniform": -2.7763,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 5,
+            "e_true_final": 32.1147,
+            "gap_to_best_uniform": -1.2988,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 6,
+            "e_true_final": 31.8652,
+            "gap_to_best_uniform": -1.8235,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 7,
+            "e_true_final": 31.3198,
+            "gap_to_best_uniform": -1.8878,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 8,
+            "e_true_final": 31.6413,
+            "gap_to_best_uniform": -3.0169,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 9,
+            "e_true_final": 30.7498,
+            "gap_to_best_uniform": -2.6624,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 10,
+            "e_true_final": 30.7512,
+            "gap_to_best_uniform": -1.2451,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 11,
+            "e_true_final": 32.0493,
+            "gap_to_best_uniform": -1.4185,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 12,
+            "e_true_final": 31.8518,
+            "gap_to_best_uniform": -1.731,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 13,
+            "e_true_final": 31.8966,
+            "gap_to_best_uniform": -1.8242,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 14,
+            "e_true_final": 31.8948,
+            "gap_to_best_uniform": -2.0536,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 15,
+            "e_true_final": 31.4328,
+            "gap_to_best_uniform": -2.6986,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 16,
+            "e_true_final": 30.6047,
+            "gap_to_best_uniform": -2.0483,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 17,
+            "e_true_final": 31.9389,
+            "gap_to_best_uniform": -2.2803,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 18,
+            "e_true_final": 31.8263,
+            "gap_to_best_uniform": -2.914,
+            "proposals_used": 6000
+          },
+          {
+            "seed": 19,
+            "e_true_final": 31.5214,
+            "gap_to_best_uniform": -2.1557,
+            "proposals_used": 6000
+          }
+        ]
+      }
+    }
+  },
+  "sample_zoom_reader_trace": {
+    "regime": "fine_seam_constrained",
+    "seed": 0,
+    "oneway_B_vs_bidir_D_pass": {
+      "step_1_in_angle_orientation_B": {
+        "zoom": "angle",
+        "side": "orientation",
+        "site": [
+          1,
+          1
+        ],
+        "sees": "one joint (1,1) from the orientation side",
+        "blind_to": "other sides at this joint and the rest of the lattice",
+        "reading": {
+          "state": 4,
+          "label": "+z",
+          "unit_vector": [
+            -0.0,
+            1.0,
+            -0.0
+          ]
+        }
+      },
+      "step_2_turn_side_scale_tension_B": {
+        "zoom": "angle",
+        "side": "scale_tension",
+        "site": [
+          1,
+          1
+        ],
+        "sees": "one joint (1,1) from the scale_tension side",
+        "blind_to": "other sides at this joint and the rest of the lattice",
+        "reading": {
+          "fine_state": "+z",
+          "parent_mid_state": "-x",
+          "parent_coarse_state": "+z",
+          "disagreement_with_mid": 0.5,
+          "disagreement_with_coarse": 0.0
+        }
+      },
+      "step_3_out_web_orientation_B": {
+        "zoom": "web",
+        "side": "orientation",
+        "sees": "inter-domain relational graph and which quadrants align or conflict",
+        "blind_to": "how any individual fine joint or seam bond is made",
+        "nodes": {
+          "Q(0,0)": "+z",
+          "Q(0,1)": "+z",
+          "Q(1,0)": "+z",
+          "Q(1,1)": "+x"
+        },
+        "edges": [
+          {
+            "domains": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          },
+          {
+            "domains": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          },
+          {
+            "domains": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          },
+          {
+            "domains": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          }
+        ]
+      },
+      "step_4_out_web_orientation_D": {
+        "zoom": "web",
+        "side": "orientation",
+        "sees": "inter-domain relational graph and which quadrants align or conflict",
+        "blind_to": "how any individual fine joint or seam bond is made",
+        "nodes": {
+          "Q(0,0)": "+y",
+          "Q(0,1)": "diagonal-a",
+          "Q(1,0)": "diagonal-a",
+          "Q(1,1)": "+y"
+        },
+        "edges": [
+          {
+            "domains": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          },
+          {
+            "domains": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          },
+          {
+            "domains": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          },
+          {
+            "domains": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "coupling_cost": 0.0,
+            "aligned": true
+          }
+        ]
+      },
+      "step_5_in_line_seam_stress_B": {
+        "zoom": "line",
+        "side": "seam_stress",
+        "row": 1,
+        "sees": "one ordered run across the lattice, including seam crossings",
+        "blind_to": "rows and columns off this run",
+        "steps": [
+          {
+            "site": [
+              1,
+              0
+            ],
+            "on_seam": true,
+            "value": 2.6
+          },
+          {
+            "site": [
+              1,
+              1
+            ],
+            "on_seam": true,
+            "value": 1.3
+          },
+          {
+            "site": [
+              1,
+              2
+            ],
+            "on_seam": true,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              3
+            ],
+            "on_seam": true,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              4
+            ],
+            "on_seam": false,
+            "value": 0.7
+          },
+          {
+            "site": [
+              1,
+              5
+            ],
+            "on_seam": false,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              6
+            ],
+            "on_seam": false,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              7
+            ],
+            "on_seam": false,
+            "value": 0.0
+          }
+        ]
+      },
+      "step_6_in_line_seam_stress_D": {
+        "zoom": "line",
+        "side": "seam_stress",
+        "row": 1,
+        "sees": "one ordered run across the lattice, including seam crossings",
+        "blind_to": "rows and columns off this run",
+        "steps": [
+          {
+            "site": [
+              1,
+              0
+            ],
+            "on_seam": true,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              1
+            ],
+            "on_seam": true,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              2
+            ],
+            "on_seam": true,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              3
+            ],
+            "on_seam": true,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              4
+            ],
+            "on_seam": false,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              5
+            ],
+            "on_seam": false,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              6
+            ],
+            "on_seam": false,
+            "value": 0.0
+          },
+          {
+            "site": [
+              1,
+              7
+            ],
+            "on_seam": false,
+            "value": 0.0
+          }
+        ]
+      },
+      "step_7_shape_scale_tension_D": {
+        "zoom": "shape",
+        "side": "scale_tension",
+        "sees": "the whole object at once (global energy and dominant structure)",
+        "blind_to": "which specific path or joint carries local strain",
+        "e_true": 32.9562,
+        "reading": {
+          "seam_site_disagreement_with_coarse": 0.0,
+          "bulk_site_disagreement_with_coarse": 0.0,
+          "fine_gain_over_coarse_projection": 0.8586
+        }
+      }
+    }
+  }
+}
