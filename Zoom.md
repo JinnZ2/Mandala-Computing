@@ -51,35 +51,39 @@ One pass over two things, as an example `ILLUSTRATIVE`:
 
 ## What the code does today
 
-Read at main `25ee41e2`, and run once on a small case (N = 15, 3 sweeps).
+Read at main `25ee41e2`, and run on small cases (N = 15 and 143, 2 to 4 sweeps). The solver names its sweeps by ring: its "outward" sweep, inner
+ring to outer, is the zoom in here, and its "inward" sweep is the zoom out.
 
 | Place | What is there |
 |---|---|
 | `holographic_mandala.py`, `renormalization_solve` | Goes in and out several times: three sweeps by default, from the coarse inner ring to the fine outer ring, back, and again |
-| `mandala_bloom/` | Two linked levels: a point in the large space, and a curve in its own small one |
+| `mandala_bloom/` | Two linked levels: a point in the large space, and a curve in its own small one. Its README says the link pulls both ways in training; read only, not run here |
+| `experiments/edge4_multilevel.py`, `run_multilevel` | Goes in and out in cycles on SAT, and does hand back: from the second cycle on, the fine answer is projected up and the coarsest level starts from it (lines 213 to 219) |
 
 Three gaps, `OWED`:
 
-1. **The way back carries nothing.** The coarse ring's answer is handed to the finer ring on the way in. On the way out no answer is handed over: the
+1. **In `renormalization_solve`, the way back carries nothing.** The coarse ring's answer is handed to the finer ring on the way in. On the way out no answer is handed over: the
    code calls `_propagate_solution` on the outward sweep only, and in the run every hand-off went from coarse to fine. The fine rings still count
    in the energy score. So what the close look found reaches the wide look only as a penalty, not as something seen. The file's opening says
    "Corrections propagate bidirectionally"; that line stays as it is, with this note beside it.
-2. **No record of what each zoom saw.** The solver keeps each ring's answer, but nothing says what one ring showed that another missed.
+   The SAT experiment in the table above does carry the answer back, and its own record can't say whether that helps: most solved runs finished
+   inside the first cycle, before anything was handed back (`P=np-hypothesis.md`, the EDG_006 result).
+2. **No record of what each zoom saw.** The solver keeps each ring's latest answer, but nothing says what one ring showed that another missed.
 3. **No zoom a reader can turn.** The levels are inside the solver. Someone reading a shape here can't ask for the line, the angle or the web.
 4. **No turn to another side.** The owner's words have two moves: in and out, and "onto a different side" at the same zoom. The code has
    only the first. Nothing looks at one ring from another side or basis.
 
 Found by an outside reader's check of this note (2026-12-31), checked again here at `25ee41e2`:
 
-- The way in also wipes. On every outward sweep `_propagate_solution` writes over the whole finer ring: linked cells take the coarser cell's
+- In that solver, the way in also wipes. On every outward sweep `_propagate_solution` writes over the whole finer ring: linked cells take the coarser cell's
   state, the rest take the coarser ring's most common state (lines 653 to 668). So on sweep 2 what the fine ring found on sweep 1 is
   replaced, not added to.
-- Every ring's anneal starts hot again, at `T_start` (3.0 by default, line 562). Anything handed over is mostly shaken loose before the
+- Every ring's anneal there starts hot again, at `T_start` (3.0 by default, line 562). Anything handed over is mostly shaken loose before the
   ring settles.
-- Only factorization gives the rings different views. For SAT the coarse clauses are never read (the dated notes at lines 257 to 269), so
+- Only factorization gives that solver's rings different views. For SAT the coarse clauses are never read (the dated notes at lines 257 to 269), so
   every ring sees the full problem.
 
-The next experiment, not run: hand what each ring found to the next one in both directions, as a lean on the energy rather than a
+The next experiment, not run in this solver: hand what each ring found to the next one in both directions, as a lean on the energy rather than a
 write-over, with the start temperature lowered on later sweeps, on factorization only. Keep for each sweep what changed because of it, and
 run the same problems with today's code beside it. Said before running: it can also make things worse, by passing a wrong fine answer back
 up.
