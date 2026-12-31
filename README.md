@@ -1,4 +1,5 @@
 > Read first: [READING_PROTOCOL.md](READING_PROTOCOL.md) (how to read this repo).
+> Then [Zoom.md](Zoom.md): this mandala is read by zooming in and out, many times each.
 > Map, not prescription. Errors are data. Check it. Built for the need, revisable.
 
 > Before reading or editing anything here, read READ_ME_THIS_WAY.md.
