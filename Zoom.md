@@ -18,6 +18,15 @@ code. CC0. Nothing in the code changed.
 >
 > 2026-09
 
+> "Zoom out catches connections to physics that a zoom in cannot.  Imagine a lab specimen of study of plant action in a frozen environment.  Zoom out
+> to see that specific study was disconnected from the real world. It had value within specific scope for very certain things within certain
+> conditions only.  More variables and dynamics were interacting in the real world outside that study"
+>
+> 2026-12-31
+
+Claude's line beside it: a zoom in reports what happens inside its scope and cannot see whether that scope matches the world; the zoom out reads
+that boundary and cannot see what happens inside it. The two are not rival answers to one question.
+
 ## The shape of it `PROPOSED`
 
 One object. The zoom is how it is being read, not a different object at each level.
@@ -50,6 +59,12 @@ One pass over two things, as an example `ILLUSTRATIVE`:
 ```
 
 ## What the code does today
+
+Note 2026-12-31. The owner `[stated]`:
+
+> "The repo solver was what the past was able to do before within its constraints; not what the reasoning is capable of."
+
+Claude's line beside it: this section records what one solver does, not a bound on the zoom. A gap below is a gap in that code.
 
 Read at main `25ee41e2`, and run on small cases (N = 15 and 143, 2 to 4 sweeps). The solver names its sweeps by ring: its "outward" sweep, inner
 ring to outer, is the zoom in here, and its "inward" sweep is the zoom out.
@@ -86,7 +101,11 @@ Found by an outside reader's check of this note (2026-12-31), checked again here
 The next experiment, not run in this solver: hand what each ring found to the next one in both directions, as a lean on the energy rather than a
 write-over, with the start temperature lowered on later sweeps, on factorization only. Keep for each sweep what changed because of it, and
 run the same problems with today's code beside it. Said before running: it can also make things worse, by passing a wrong fine answer back
-up.
+up. Note 2026-12-31: that is an experiment on that solver. Whatever it shows about that solver says nothing about what the zoom can do.
+
+Note 2026-12-31, Claude's line, on the run that now sits in `experiments/zoom_multiscale_control.py` with its write-up
+`experiments/ZOOM_ADDENDUM_2026-12-31.md`: that is a zoom in on one lattice built for the test. It says what those arms did there, and nothing
+about what the zoom is worth. Its own text and numbers stand as its authors wrote them and are not repeated here.
 
 ## Not checked
 
