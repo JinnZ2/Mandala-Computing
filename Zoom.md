@@ -60,7 +60,7 @@ ring to outer, is the zoom in here, and its "inward" sweep is the zoom out.
 | `mandala_bloom/` | Two linked levels: a point in the large space, and a curve in its own small one. Its README says the link pulls both ways in training; read only, not run here |
 | `experiments/edge4_multilevel.py`, `run_multilevel` | Goes in and out in cycles on SAT, and does hand back: from the second cycle on, the fine answer is projected up and the coarsest level starts from it (lines 213 to 219) |
 
-Three gaps, `OWED`:
+Four gaps, `OWED`:
 
 1. **In `renormalization_solve`, the way back carries nothing.** The coarse ring's answer is handed to the finer ring on the way in. On the way out no answer is handed over: the
    code calls `_propagate_solution` on the outward sweep only, and in the run every hand-off went from coarse to fine. The fine rings still count
