@@ -18,6 +18,15 @@ code. CC0. Nothing in the code changed.
 >
 > 2026-09
 
+> "Zoom out catches connections to physics that a zoom in cannot.  Imagine a lab specimen of study of plant action in a frozen environment.  Zoom out
+> to see that specific study was disconnected from the real world. It had value within specific scope for very certain things within certain
+> conditions only.  More variables and dynamics were interacting in the real world outside that study"
+>
+> 2026-12-31
+
+Claude's line beside it: a zoom in reports what happens inside its scope and cannot see whether that scope matches the world; the zoom out reads
+that boundary and cannot see what happens inside it. The two are not rival answers to one question.
+
 ## The shape of it `PROPOSED`
 
 One object. The zoom is how it is being read, not a different object at each level.
@@ -93,6 +102,10 @@ The next experiment, not run in this solver: hand what each ring found to the ne
 write-over, with the start temperature lowered on later sweeps, on factorization only. Keep for each sweep what changed because of it, and
 run the same problems with today's code beside it. Said before running: it can also make things worse, by passing a wrong fine answer back
 up. Note 2026-12-31: that is an experiment on that solver. Whatever it shows about that solver says nothing about what the zoom can do.
+
+Note 2026-12-31, Claude's line, on the run that now sits in `experiments/zoom_multiscale_control.py` with its write-up
+`experiments/ZOOM_ADDENDUM_2026-12-31.md`: that is a zoom in on one lattice built for the test. It says what those arms did there, and nothing
+about what the zoom is worth. Its own text and numbers stand as its authors wrote them and are not repeated here.
 
 ## Not checked
 
