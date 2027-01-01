@@ -1,0 +1,1291 @@
+{
+  "config": {
+    "arms": [
+      "arm_A_flat",
+      "arm_B_legacy_wipe",
+      "arm_D_bidir_lean",
+      "arm_E_fas_residual",
+      "arm_F_lateral_only",
+      "arm_G_zoom_fas_lateral"
+    ],
+    "budget_per_site": 96,
+    "n_seeds": 12,
+    "regimes": [
+      "fine_seam_constrained",
+      "deceptive_fine_traps"
+    ],
+    "sizes": [
+      8,
+      16,
+      32
+    ]
+  },
+  "delta_e_max_abs_err": {
+    "16x16_deceptive_fine_traps": 2.8421709430404007e-13,
+    "16x16_fine_seam_constrained": 3.979039320256561e-13,
+    "32x32_deceptive_fine_traps": 1.8189894035458565e-12,
+    "32x32_fine_seam_constrained": 2.9558577807620168e-12,
+    "8x8_deceptive_fine_traps": 5.684341886080802e-14,
+    "8x8_fine_seam_constrained": 1.7053025658242404e-13
+  },
+  "runs": {
+    "deceptive_fine_traps": {
+      "16x16": {
+        "N": 256,
+        "arms": {
+          "arm_A_flat": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 140.825,
+              "mean": 113.9125,
+              "median": 118.575,
+              "min": 86.125,
+              "sd": 17.870866
+            },
+            "gap_per_site": {
+              "max": 0.271191,
+              "mean": 0.154997,
+              "median": 0.157715,
+              "min": 0.068848,
+              "sd": 0.063202
+            },
+            "mean_seam_stress": {
+              "max": 0.619922,
+              "mean": 0.41748,
+              "median": 0.445117,
+              "min": 0.166406,
+              "sd": 0.149112
+            }
+          },
+          "arm_B_legacy_wipe": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 168.425,
+              "mean": 142.414583,
+              "median": 149.4125,
+              "min": 112.35,
+              "sd": 18.735893
+            },
+            "gap_per_site": {
+              "max": 0.392285,
+              "mean": 0.266333,
+              "median": 0.290381,
+              "min": 0.14668,
+              "sd": 0.073039
+            },
+            "mean_seam_stress": {
+              "max": 0.857812,
+              "mean": 0.610938,
+              "median": 0.641406,
+              "min": 0.347266,
+              "sd": 0.152185
+            }
+          },
+          "arm_D_bidir_lean": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 102.225,
+              "mean": 79.595833,
+              "median": 78.2,
+              "min": 65.6,
+              "sd": 11.505238
+            },
+            "gap_per_site": {
+              "max": 0.102734,
+              "mean": 0.020947,
+              "median": 0.0,
+              "min": -0.035937,
+              "sd": 0.040483
+            },
+            "mean_seam_stress": {
+              "max": 0.236328,
+              "mean": 0.043978,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.083801
+            }
+          },
+          "arm_E_fas_residual": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 109.8,
+              "mean": 84.725,
+              "median": 77.8875,
+              "min": 68.0,
+              "sd": 14.074771
+            },
+            "gap_per_site": {
+              "max": 0.123438,
+              "mean": 0.040983,
+              "median": 0.00542,
+              "min": 0.0,
+              "sd": 0.050047
+            },
+            "mean_seam_stress": {
+              "max": 0.252344,
+              "mean": 0.044076,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.08104
+            }
+          },
+          "arm_F_lateral_only": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 127.7,
+              "mean": 90.860417,
+              "median": 88.2625,
+              "min": 68.0,
+              "sd": 18.83505
+            },
+            "gap_per_site": {
+              "max": 0.206641,
+              "mean": 0.06495,
+              "median": 0.059229,
+              "min": 0.0,
+              "sd": 0.067259
+            },
+            "mean_seam_stress": {
+              "max": 0.423047,
+              "mean": 0.169368,
+              "median": 0.15332,
+              "min": 0.0,
+              "sd": 0.150037
+            }
+          },
+          "arm_G_zoom_fas_lateral": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 108.9,
+              "mean": 80.677083,
+              "median": 78.2,
+              "min": 68.0,
+              "sd": 10.816459
+            },
+            "gap_per_site": {
+              "max": 0.133203,
+              "mean": 0.025171,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.041709
+            },
+            "mean_seam_stress": {
+              "max": 0.219531,
+              "mean": 0.03444,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.07719
+            }
+          }
+        },
+        "budget_total": 24576,
+        "head_to_head": {
+          "arm_D_bidir_lean_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.134049,
+            "mean_energy_diff": -34.3167,
+            "ties": 0,
+            "wins": 11
+          },
+          "arm_D_bidir_lean_vs_arm_B_legacy_wipe": {
+            "losses": 0,
+            "mean_diff_per_site": -0.245386,
+            "mean_energy_diff": -62.8187,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_E_fas_residual_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.114014,
+            "mean_energy_diff": -29.1875,
+            "ties": 0,
+            "wins": 11
+          },
+          "arm_E_fas_residual_vs_arm_D_bidir_lean": {
+            "losses": 6,
+            "mean_diff_per_site": 0.020036,
+            "mean_energy_diff": 5.1292,
+            "ties": 3,
+            "wins": 3
+          },
+          "arm_F_lateral_only_vs_arm_A_flat": {
+            "losses": 2,
+            "mean_diff_per_site": -0.090047,
+            "mean_energy_diff": -23.0521,
+            "ties": 0,
+            "wins": 10
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.129826,
+            "mean_energy_diff": -33.2354,
+            "ties": 0,
+            "wins": 11
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_D_bidir_lean": {
+            "losses": 5,
+            "mean_diff_per_site": 0.004224,
+            "mean_energy_diff": 1.0813,
+            "ties": 3,
+            "wins": 4
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_E_fas_residual": {
+            "losses": 2,
+            "mean_diff_per_site": -0.015812,
+            "mean_energy_diff": -4.0479,
+            "ties": 5,
+            "wins": 5
+          }
+        },
+        "reference_energy_mean": 74.2333
+      },
+      "32x32": {
+        "N": 1024,
+        "arms": {
+          "arm_A_flat": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 510.85,
+              "mean": 475.020833,
+              "median": 473.3875,
+              "min": 426.55,
+              "sd": 26.070805
+            },
+            "gap_per_site": {
+              "max": 0.208057,
+              "mean": 0.177787,
+              "median": 0.177405,
+              "min": 0.144287,
+              "sd": 0.020181
+            },
+            "mean_seam_stress": {
+              "max": 0.516699,
+              "mean": 0.455257,
+              "median": 0.461865,
+              "min": 0.348926,
+              "sd": 0.050649
+            }
+          },
+          "arm_B_legacy_wipe": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 585.95,
+              "mean": 530.939583,
+              "median": 530.5875,
+              "min": 447.575,
+              "sd": 37.233271
+            },
+            "gap_per_site": {
+              "max": 0.284521,
+              "mean": 0.232395,
+              "median": 0.239429,
+              "min": 0.164819,
+              "sd": 0.032261
+            },
+            "mean_seam_stress": {
+              "max": 0.666504,
+              "mean": 0.544401,
+              "median": 0.556494,
+              "min": 0.385645,
+              "sd": 0.076505
+            }
+          },
+          "arm_D_bidir_lean": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 464.4,
+              "mean": 335.947917,
+              "median": 344.075,
+              "min": 278.8,
+              "sd": 51.296322
+            },
+            "gap_per_site": {
+              "max": 0.161328,
+              "mean": 0.041974,
+              "median": 0.038538,
+              "min": 0.0,
+              "sd": 0.046521
+            },
+            "mean_seam_stress": {
+              "max": 0.266113,
+              "mean": 0.090299,
+              "median": 0.1021,
+              "min": 0.0,
+              "sd": 0.086637
+            }
+          },
+          "arm_E_fas_residual": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 404.325,
+              "mean": 351.708333,
+              "median": 358.25,
+              "min": 294.45,
+              "sd": 33.086116
+            },
+            "gap_per_site": {
+              "max": 0.099341,
+              "mean": 0.057365,
+              "median": 0.063403,
+              "min": 0.005322,
+              "sd": 0.029111
+            },
+            "mean_seam_stress": {
+              "max": 0.263379,
+              "mean": 0.131974,
+              "median": 0.138281,
+              "min": 0.011719,
+              "sd": 0.064411
+            }
+          },
+          "arm_F_lateral_only": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 467.725,
+              "mean": 389.308333,
+              "median": 381.825,
+              "min": 337.1,
+              "sd": 38.623599
+            },
+            "gap_per_site": {
+              "max": 0.154614,
+              "mean": 0.094084,
+              "median": 0.089099,
+              "min": 0.051855,
+              "sd": 0.031483
+            },
+            "mean_seam_stress": {
+              "max": 0.363574,
+              "mean": 0.250911,
+              "median": 0.251074,
+              "min": 0.143848,
+              "sd": 0.073034
+            }
+          },
+          "arm_G_zoom_fas_lateral": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 402.8,
+              "mean": 315.4625,
+              "median": 304.3,
+              "min": 278.8,
+              "sd": 34.72702
+            },
+            "gap_per_site": {
+              "max": 0.111133,
+              "mean": 0.021969,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.034554
+            },
+            "mean_seam_stress": {
+              "max": 0.210156,
+              "mean": 0.045028,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.064229
+            }
+          }
+        },
+        "budget_total": 98304,
+        "head_to_head": {
+          "arm_D_bidir_lean_vs_arm_A_flat": {
+            "losses": 0,
+            "mean_diff_per_site": -0.135813,
+            "mean_energy_diff": -139.0729,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_D_bidir_lean_vs_arm_B_legacy_wipe": {
+            "losses": 0,
+            "mean_diff_per_site": -0.190422,
+            "mean_energy_diff": -194.9917,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_E_fas_residual_vs_arm_A_flat": {
+            "losses": 0,
+            "mean_diff_per_site": -0.120422,
+            "mean_energy_diff": -123.3125,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_E_fas_residual_vs_arm_D_bidir_lean": {
+            "losses": 9,
+            "mean_diff_per_site": 0.015391,
+            "mean_energy_diff": 15.7604,
+            "ties": 0,
+            "wins": 3
+          },
+          "arm_F_lateral_only_vs_arm_A_flat": {
+            "losses": 0,
+            "mean_diff_per_site": -0.083704,
+            "mean_energy_diff": -85.7125,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_A_flat": {
+            "losses": 0,
+            "mean_diff_per_site": -0.155819,
+            "mean_energy_diff": -159.5583,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_D_bidir_lean": {
+            "losses": 4,
+            "mean_diff_per_site": -0.020005,
+            "mean_energy_diff": -20.4854,
+            "ties": 2,
+            "wins": 6
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_E_fas_residual": {
+            "losses": 2,
+            "mean_diff_per_site": -0.035396,
+            "mean_energy_diff": -36.2458,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "reference_energy_mean": 292.9667
+      },
+      "8x8": {
+        "N": 64,
+        "arms": {
+          "arm_A_flat": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 36.35,
+              "mean": 24.272917,
+              "median": 23.425,
+              "min": 16.4,
+              "sd": 5.732341
+            },
+            "gap_per_site": {
+              "max": 0.302344,
+              "mean": 0.109212,
+              "median": 0.094531,
+              "min": -0.0625,
+              "sd": 0.105413
+            },
+            "mean_seam_stress": {
+              "max": 0.7625,
+              "mean": 0.26224,
+              "median": 0.28125,
+              "min": 0.0,
+              "sd": 0.253717
+            }
+          },
+          "arm_B_legacy_wipe": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 50.45,
+              "mean": 27.808333,
+              "median": 28.525,
+              "min": 13.0,
+              "sd": 9.142024
+            },
+            "gap_per_site": {
+              "max": 0.522656,
+              "mean": 0.164453,
+              "median": 0.15625,
+              "min": -0.0625,
+              "sd": 0.140188
+            },
+            "mean_seam_stress": {
+              "max": 1.010938,
+              "mean": 0.385547,
+              "median": 0.403125,
+              "min": 0.0,
+              "sd": 0.266336
+            }
+          },
+          "arm_D_bidir_lean": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 29.4,
+              "mean": 19.225,
+              "median": 17.0,
+              "min": 13.0,
+              "sd": 5.165289
+            },
+            "gap_per_site": {
+              "max": 0.19375,
+              "mean": 0.030339,
+              "median": 0.0,
+              "min": -0.0625,
+              "sd": 0.079658
+            },
+            "mean_seam_stress": {
+              "max": 0.1875,
+              "mean": 0.015625,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.051822
+            }
+          },
+          "arm_E_fas_residual": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 27.575,
+              "mean": 19.35,
+              "median": 19.8,
+              "min": 13.0,
+              "sd": 4.08321
+            },
+            "gap_per_site": {
+              "max": 0.165234,
+              "mean": 0.032292,
+              "median": 0.0,
+              "min": -0.0625,
+              "sd": 0.071285
+            },
+            "mean_seam_stress": {
+              "max": 0.423437,
+              "mean": 0.051172,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.1239
+            }
+          },
+          "arm_F_lateral_only": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 29.7,
+              "mean": 17.991667,
+              "median": 17.0,
+              "min": 13.0,
+              "sd": 4.09928
+            },
+            "gap_per_site": {
+              "max": 0.145312,
+              "mean": 0.011068,
+              "median": 0.0,
+              "min": -0.0625,
+              "sd": 0.057024
+            },
+            "mean_seam_stress": {
+              "max": 0.375,
+              "mean": 0.03125,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.103645
+            }
+          },
+          "arm_G_zoom_fas_lateral": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 23.2,
+              "mean": 17.55,
+              "median": 17.0,
+              "min": 13.0,
+              "sd": 3.018968
+            },
+            "gap_per_site": {
+              "max": 0.04375,
+              "mean": 0.004167,
+              "median": 0.0,
+              "min": -0.0625,
+              "sd": 0.035661
+            },
+            "mean_seam_stress": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.0
+            }
+          }
+        },
+        "budget_total": 6144,
+        "head_to_head": {
+          "arm_D_bidir_lean_vs_arm_A_flat": {
+            "losses": 3,
+            "mean_diff_per_site": -0.078874,
+            "mean_energy_diff": -5.0479,
+            "ties": 2,
+            "wins": 7
+          },
+          "arm_D_bidir_lean_vs_arm_B_legacy_wipe": {
+            "losses": 1,
+            "mean_diff_per_site": -0.134115,
+            "mean_energy_diff": -8.5833,
+            "ties": 2,
+            "wins": 9
+          },
+          "arm_E_fas_residual_vs_arm_A_flat": {
+            "losses": 2,
+            "mean_diff_per_site": -0.076921,
+            "mean_energy_diff": -4.9229,
+            "ties": 1,
+            "wins": 9
+          },
+          "arm_E_fas_residual_vs_arm_D_bidir_lean": {
+            "losses": 4,
+            "mean_diff_per_site": 0.001953,
+            "mean_energy_diff": 0.125,
+            "ties": 3,
+            "wins": 5
+          },
+          "arm_F_lateral_only_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.098145,
+            "mean_energy_diff": -6.2813,
+            "ties": 3,
+            "wins": 8
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.105046,
+            "mean_energy_diff": -6.7229,
+            "ties": 3,
+            "wins": 8
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_D_bidir_lean": {
+            "losses": 3,
+            "mean_diff_per_site": -0.026172,
+            "mean_energy_diff": -1.675,
+            "ties": 4,
+            "wins": 5
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_E_fas_residual": {
+            "losses": 1,
+            "mean_diff_per_site": -0.028125,
+            "mean_energy_diff": -1.8,
+            "ties": 7,
+            "wins": 4
+          }
+        },
+        "reference_energy_mean": 17.2833
+      }
+    },
+    "fine_seam_constrained": {
+      "16x16": {
+        "N": 256,
+        "arms": {
+          "arm_A_flat": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 109.296143,
+              "mean": 94.599262,
+              "median": 97.383531,
+              "min": 64.767586,
+              "sd": 11.564349
+            },
+            "gap_per_site": {
+              "max": 0.366539,
+              "mean": 0.309409,
+              "median": 0.32011,
+              "min": 0.192325,
+              "sd": 0.045261
+            },
+            "mean_seam_stress": {
+              "max": 0.7375,
+              "mean": 0.622917,
+              "median": 0.64375,
+              "min": 0.3875,
+              "sd": 0.091121
+            }
+          },
+          "arm_B_legacy_wipe": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 140.765608,
+              "mean": 122.897117,
+              "median": 124.158184,
+              "min": 104.45039,
+              "sd": 10.116881
+            },
+            "gap_per_site": {
+              "max": 0.489718,
+              "mean": 0.419948,
+              "median": 0.425511,
+              "min": 0.347742,
+              "sd": 0.039565
+            },
+            "mean_seam_stress": {
+              "max": 0.982812,
+              "mean": 0.844401,
+              "median": 0.857813,
+              "min": 0.695312,
+              "sd": 0.078835
+            }
+          },
+          "arm_D_bidir_lean": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 111.881941,
+              "mean": 93.796247,
+              "median": 95.023838,
+              "min": 74.045952,
+              "sd": 10.17025
+            },
+            "gap_per_site": {
+              "max": 0.376365,
+              "mean": 0.306272,
+              "median": 0.311406,
+              "min": 0.228875,
+              "sd": 0.039691
+            },
+            "mean_seam_stress": {
+              "max": 0.7625,
+              "mean": 0.616471,
+              "median": 0.625,
+              "min": 0.4625,
+              "sd": 0.080243
+            }
+          },
+          "arm_E_fas_residual": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 115.735039,
+              "mean": 92.12344,
+              "median": 94.130877,
+              "min": 53.597639,
+              "sd": 18.345843
+            },
+            "gap_per_site": {
+              "max": 0.392461,
+              "mean": 0.299738,
+              "median": 0.307248,
+              "min": 0.149006,
+              "sd": 0.071625
+            },
+            "mean_seam_stress": {
+              "max": 0.7875,
+              "mean": 0.60332,
+              "median": 0.61875,
+              "min": 0.3,
+              "sd": 0.144053
+            }
+          },
+          "arm_F_lateral_only": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 101.445227,
+              "mean": 71.015258,
+              "median": 76.683256,
+              "min": 15.303311,
+              "sd": 24.267014
+            },
+            "gap_per_site": {
+              "max": 0.336123,
+              "mean": 0.217284,
+              "median": 0.23954,
+              "min": -0.000644,
+              "sd": 0.094868
+            },
+            "mean_seam_stress": {
+              "max": 0.675,
+              "mean": 0.436458,
+              "median": 0.48125,
+              "min": 0.0,
+              "sd": 0.190767
+            }
+          },
+          "arm_G_zoom_fas_lateral": {
+            "evals_used_max": 24576,
+            "final_energy": {
+              "max": 99.7657,
+              "mean": 68.252216,
+              "median": 74.882599,
+              "min": 15.452102,
+              "sd": 23.371668
+            },
+            "gap_per_site": {
+              "max": 0.32931,
+              "mean": 0.206491,
+              "median": 0.232493,
+              "min": 0.0,
+              "sd": 0.091364
+            },
+            "mean_seam_stress": {
+              "max": 0.6625,
+              "mean": 0.415625,
+              "median": 0.46875,
+              "min": 0.0,
+              "sd": 0.183791
+            }
+          }
+        },
+        "budget_total": 24576,
+        "head_to_head": {
+          "arm_D_bidir_lean_vs_arm_A_flat": {
+            "losses": 5,
+            "mean_diff_per_site": -0.003137,
+            "mean_energy_diff": -0.803,
+            "ties": 0,
+            "wins": 7
+          },
+          "arm_D_bidir_lean_vs_arm_B_legacy_wipe": {
+            "losses": 0,
+            "mean_diff_per_site": -0.113675,
+            "mean_energy_diff": -29.1009,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_E_fas_residual_vs_arm_A_flat": {
+            "losses": 5,
+            "mean_diff_per_site": -0.009671,
+            "mean_energy_diff": -2.4758,
+            "ties": 0,
+            "wins": 7
+          },
+          "arm_E_fas_residual_vs_arm_D_bidir_lean": {
+            "losses": 5,
+            "mean_diff_per_site": -0.006534,
+            "mean_energy_diff": -1.6728,
+            "ties": 0,
+            "wins": 7
+          },
+          "arm_F_lateral_only_vs_arm_A_flat": {
+            "losses": 2,
+            "mean_diff_per_site": -0.092125,
+            "mean_energy_diff": -23.584,
+            "ties": 0,
+            "wins": 10
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_A_flat": {
+            "losses": 2,
+            "mean_diff_per_site": -0.102918,
+            "mean_energy_diff": -26.347,
+            "ties": 0,
+            "wins": 10
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_D_bidir_lean": {
+            "losses": 2,
+            "mean_diff_per_site": -0.099781,
+            "mean_energy_diff": -25.544,
+            "ties": 0,
+            "wins": 10
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_E_fas_residual": {
+            "losses": 1,
+            "mean_diff_per_site": -0.093247,
+            "mean_energy_diff": -23.8712,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "reference_energy_mean": 15.3905
+      },
+      "32x32": {
+        "N": 1024,
+        "arms": {
+          "arm_A_flat": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 402.106872,
+              "mean": 359.394935,
+              "median": 358.293085,
+              "min": 329.549392,
+              "sd": 18.399297
+            },
+            "gap_per_site": {
+              "max": 0.332491,
+              "mean": 0.290857,
+              "median": 0.289908,
+              "min": 0.261991,
+              "sd": 0.017876
+            },
+            "mean_seam_stress": {
+              "max": 0.66875,
+              "mean": 0.584538,
+              "median": 0.58125,
+              "min": 0.526953,
+              "sd": 0.035751
+            }
+          },
+          "arm_B_legacy_wipe": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 526.426102,
+              "mean": 488.438472,
+              "median": 489.296313,
+              "min": 444.955671,
+              "sd": 25.906806
+            },
+            "gap_per_site": {
+              "max": 0.453761,
+              "mean": 0.416876,
+              "median": 0.417374,
+              "min": 0.374612,
+              "sd": 0.025277
+            },
+            "mean_seam_stress": {
+              "max": 0.912695,
+              "mean": 0.838379,
+              "median": 0.839648,
+              "min": 0.751172,
+              "sd": 0.050998
+            }
+          },
+          "arm_D_bidir_lean": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 432.210345,
+              "mean": 370.55609,
+              "median": 373.621941,
+              "min": 328.606136,
+              "sd": 30.64158
+            },
+            "gap_per_site": {
+              "max": 0.362059,
+              "mean": 0.301756,
+              "median": 0.304608,
+              "min": 0.260713,
+              "sd": 0.02996
+            },
+            "mean_seam_stress": {
+              "max": 0.730078,
+              "mean": 0.607633,
+              "median": 0.612305,
+              "min": 0.525,
+              "sd": 0.060726
+            }
+          },
+          "arm_E_fas_residual": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 393.206143,
+              "mean": 344.990289,
+              "median": 344.442812,
+              "min": 262.355862,
+              "sd": 33.15455
+            },
+            "gap_per_site": {
+              "max": 0.323969,
+              "mean": 0.27679,
+              "median": 0.276311,
+              "min": 0.196015,
+              "sd": 0.032359
+            },
+            "mean_seam_stress": {
+              "max": 0.650781,
+              "mean": 0.556527,
+              "median": 0.556152,
+              "min": 0.394727,
+              "sd": 0.064896
+            }
+          },
+          "arm_F_lateral_only": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 338.473424,
+              "mean": 291.498984,
+              "median": 294.294658,
+              "min": 246.213519,
+              "sd": 24.788243
+            },
+            "gap_per_site": {
+              "max": 0.270519,
+              "mean": 0.224552,
+              "median": 0.227319,
+              "min": 0.180071,
+              "sd": 0.024415
+            },
+            "mean_seam_stress": {
+              "max": 0.54375,
+              "mean": 0.451302,
+              "median": 0.45625,
+              "min": 0.3625,
+              "sd": 0.048788
+            }
+          },
+          "arm_G_zoom_fas_lateral": {
+            "evals_used_max": 98304,
+            "final_energy": {
+              "max": 349.368467,
+              "mean": 293.087019,
+              "median": 290.48616,
+              "min": 257.251508,
+              "sd": 25.68804
+            },
+            "gap_per_site": {
+              "max": 0.281388,
+              "mean": 0.226103,
+              "median": 0.223308,
+              "min": 0.191031,
+              "sd": 0.025091
+            },
+            "mean_seam_stress": {
+              "max": 0.565625,
+              "mean": 0.454948,
+              "median": 0.45,
+              "min": 0.384375,
+              "sd": 0.05067
+            }
+          }
+        },
+        "budget_total": 98304,
+        "head_to_head": {
+          "arm_D_bidir_lean_vs_arm_A_flat": {
+            "losses": 7,
+            "mean_diff_per_site": 0.0109,
+            "mean_energy_diff": 11.1612,
+            "ties": 0,
+            "wins": 5
+          },
+          "arm_D_bidir_lean_vs_arm_B_legacy_wipe": {
+            "losses": 0,
+            "mean_diff_per_site": -0.11512,
+            "mean_energy_diff": -117.8824,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_E_fas_residual_vs_arm_A_flat": {
+            "losses": 6,
+            "mean_diff_per_site": -0.014067,
+            "mean_energy_diff": -14.4046,
+            "ties": 0,
+            "wins": 6
+          },
+          "arm_E_fas_residual_vs_arm_D_bidir_lean": {
+            "losses": 3,
+            "mean_diff_per_site": -0.024967,
+            "mean_energy_diff": -25.5658,
+            "ties": 0,
+            "wins": 9
+          },
+          "arm_F_lateral_only_vs_arm_A_flat": {
+            "losses": 0,
+            "mean_diff_per_site": -0.066305,
+            "mean_energy_diff": -67.896,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.064754,
+            "mean_energy_diff": -66.3079,
+            "ties": 0,
+            "wins": 11
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_D_bidir_lean": {
+            "losses": 0,
+            "mean_diff_per_site": -0.075653,
+            "mean_energy_diff": -77.4691,
+            "ties": 0,
+            "wins": 12
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_E_fas_residual": {
+            "losses": 2,
+            "mean_diff_per_site": -0.050687,
+            "mean_energy_diff": -51.9033,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "reference_energy_mean": 61.5576
+      },
+      "8x8": {
+        "N": 64,
+        "arms": {
+          "arm_A_flat": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 32.603878,
+              "mean": 17.272609,
+              "median": 17.343475,
+              "min": 3.901677,
+              "sd": 6.875744
+            },
+            "gap_per_site": {
+              "max": 0.450137,
+              "mean": 0.209919,
+              "median": 0.210786,
+              "min": 0.000898,
+              "sd": 0.107679
+            },
+            "mean_seam_stress": {
+              "max": 0.9,
+              "mean": 0.420833,
+              "median": 0.425,
+              "min": 0.0,
+              "sd": 0.215502
+            }
+          },
+          "arm_B_legacy_wipe": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 45.552427,
+              "mean": 33.180604,
+              "median": 36.415644,
+              "min": 3.740902,
+              "sd": 11.049834
+            },
+            "gap_per_site": {
+              "max": 0.651466,
+              "mean": 0.458481,
+              "median": 0.508576,
+              "min": 0.0,
+              "sd": 0.172188
+            },
+            "mean_seam_stress": {
+              "max": 1.3,
+              "mean": 0.920573,
+              "median": 1.025,
+              "min": 0.0,
+              "sd": 0.345418
+            }
+          },
+          "arm_D_bidir_lean": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 45.275995,
+              "mean": 15.103205,
+              "median": 13.410772,
+              "min": 3.749149,
+              "sd": 11.749372
+            },
+            "gap_per_site": {
+              "max": 0.646722,
+              "mean": 0.176022,
+              "median": 0.149602,
+              "min": -0.002359,
+              "sd": 0.183743
+            },
+            "mean_seam_stress": {
+              "max": 1.3,
+              "mean": 0.354167,
+              "median": 0.3,
+              "min": 0.0,
+              "sd": 0.368815
+            }
+          },
+          "arm_E_fas_residual": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 19.882568,
+              "mean": 12.602307,
+              "median": 14.987297,
+              "min": 3.688294,
+              "sd": 5.822919
+            },
+            "gap_per_site": {
+              "max": 0.248524,
+              "mean": 0.136945,
+              "median": 0.173823,
+              "min": -0.000589,
+              "sd": 0.090624
+            },
+            "mean_seam_stress": {
+              "max": 0.5,
+              "mean": 0.275,
+              "median": 0.35,
+              "min": 0.0,
+              "sd": 0.182003
+            }
+          },
+          "arm_F_lateral_only": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 16.722349,
+              "mean": 7.036322,
+              "median": 3.84632,
+              "min": 3.749149,
+              "sd": 5.54715
+            },
+            "gap_per_site": {
+              "max": 0.199772,
+              "mean": 0.049977,
+              "median": 6.4e-05,
+              "min": -0.000556,
+              "sd": 0.086264
+            },
+            "mean_seam_stress": {
+              "max": 0.4,
+              "mean": 0.1,
+              "median": 0.0,
+              "min": 0.0,
+              "sd": 0.173205
+            }
+          },
+          "arm_G_zoom_fas_lateral": {
+            "evals_used_max": 6144,
+            "final_energy": {
+              "max": 34.136389,
+              "mean": 16.70431,
+              "median": 17.394243,
+              "min": 3.795117,
+              "sd": 8.933531
+            },
+            "gap_per_site": {
+              "max": 0.472961,
+              "mean": 0.201039,
+              "median": 0.212329,
+              "min": -0.000235,
+              "sd": 0.139334
+            },
+            "mean_seam_stress": {
+              "max": 0.95,
+              "mean": 0.404167,
+              "median": 0.425,
+              "min": 0.0,
+              "sd": 0.280222
+            }
+          }
+        },
+        "budget_total": 6144,
+        "head_to_head": {
+          "arm_D_bidir_lean_vs_arm_A_flat": {
+            "losses": 4,
+            "mean_diff_per_site": -0.033897,
+            "mean_energy_diff": -2.1694,
+            "ties": 0,
+            "wins": 8
+          },
+          "arm_D_bidir_lean_vs_arm_B_legacy_wipe": {
+            "losses": 3,
+            "mean_diff_per_site": -0.282459,
+            "mean_energy_diff": -18.0774,
+            "ties": 0,
+            "wins": 9
+          },
+          "arm_E_fas_residual_vs_arm_A_flat": {
+            "losses": 4,
+            "mean_diff_per_site": -0.072973,
+            "mean_energy_diff": -4.6703,
+            "ties": 0,
+            "wins": 8
+          },
+          "arm_E_fas_residual_vs_arm_D_bidir_lean": {
+            "losses": 6,
+            "mean_diff_per_site": -0.039077,
+            "mean_energy_diff": -2.5009,
+            "ties": 0,
+            "wins": 6
+          },
+          "arm_F_lateral_only_vs_arm_A_flat": {
+            "losses": 1,
+            "mean_diff_per_site": -0.159942,
+            "mean_energy_diff": -10.2363,
+            "ties": 0,
+            "wins": 11
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_A_flat": {
+            "losses": 8,
+            "mean_diff_per_site": -0.00888,
+            "mean_energy_diff": -0.5683,
+            "ties": 0,
+            "wins": 4
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_D_bidir_lean": {
+            "losses": 7,
+            "mean_diff_per_site": 0.025017,
+            "mean_energy_diff": 1.6011,
+            "ties": 0,
+            "wins": 5
+          },
+          "arm_G_zoom_fas_lateral_vs_arm_E_fas_residual": {
+            "losses": 8,
+            "mean_diff_per_site": 0.064094,
+            "mean_energy_diff": 4.102,
+            "ties": 0,
+            "wins": 4
+          }
+        },
+        "reference_energy_mean": 3.8378
+      }
+    }
+  }
+}
