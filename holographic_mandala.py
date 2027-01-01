@@ -107,6 +107,8 @@ class HolographicMandala(MandalaComputer):
 
         # Renormalization state
         self.scale_solutions: Dict[int, List[int]] = {}  # depth -> solution at that scale
+        self._active_lean_targets: Optional[Dict[int, int]] = None
+        self._active_lean_weight: float = 0.0
 
         print(f"   Holographic weight: {holographic_weight}")
         print(f"   Entanglement decay: {entanglement_decay}")
@@ -320,8 +322,19 @@ class HolographicMandala(MandalaComputer):
 
         E_holo = self._holographic_energy()
         E_ent = self._entanglement_energy()
+        E_lean = self._active_lean_energy()
 
-        return E_base + self.holographic_weight * E_holo + E_ent
+        return E_base + self.holographic_weight * E_holo + E_ent + E_lean
+
+    def _active_lean_energy(self) -> float:
+        """Soft cross-scale energy lean active during renormalization sweeps (0.0 outside)."""
+        if not self._active_lean_targets or self._active_lean_weight <= 0.0:
+            return 0.0
+        lean_e = 0.0
+        for idx, target_state in self._active_lean_targets.items():
+            diff = abs(self.cells[idx].state - target_state)
+            lean_e += self._active_lean_weight * math.sin(diff * math.pi / 4) ** 2
+        return lean_e
 
     def _holographic_energy(self) -> float:
         """
@@ -354,7 +367,9 @@ class HolographicMandala(MandalaComputer):
                     fb = self._cells_to_factor(fb_idx)
                     product = fa * fb
 
-                    if scale >= 1.0:
+                    # Outer boundary ring has _scale == 1.0 (full problem);
+                    # inner rings have _scale == PHI^(depth_max - depth) > 1.0 (coarsened).
+                    if scale <= 1.0:
                         energy += (product - N) ** 2
                     else:
                         residues = ring.projected_problem.get("_residues", {})
@@ -363,6 +378,26 @@ class HolographicMandala(MandalaComputer):
                                 energy += p
                         mod_base = ring.projected_problem.get("_modular_base", 8)
                         energy += ((product - N) % mod_base) ** 2 * 0.5
+
+        elif self.problem_type == ProblemType.GRAPH_COLORING and self.problem_data:
+            num_colors = max(1, int(self.problem_data.get("num_colors", 3)))
+            full_adj = self.problem_data.get("adjacency", [])
+            for ring in self.rings:
+                if not ring.projected_problem or not ring.cell_indices:
+                    continue
+                scale = ring.projected_problem.get("_scale", 1.0)
+                if scale <= 1.0:
+                    edges = full_adj
+                else:
+                    edges = ring.projected_problem.get("_contracted_adjacency", full_adj)
+                ring_cells = ring.cell_indices
+                n_rc = len(ring_cells)
+                for edge in edges:
+                    u, v = int(edge[0]), int(edge[1])
+                    cu = self.cells[ring_cells[u % n_rc]].state % num_colors
+                    cv = self.cells[ring_cells[v % n_rc]].state % num_colors
+                    if cu == cv:
+                        energy += 1.0
 
         # Self-symmetry penalty: adjacent rings should have consistent states
         for d in range(len(self.rings) - 1):
@@ -382,15 +417,12 @@ class HolographicMandala(MandalaComputer):
 
     def _entanglement_energy(self) -> float:
         """
-        Cross-depth entanglement energy with adaptive Berry phase.
+        Pure (read-only) cross-depth entanglement energy using current Berry phase.
 
-        Berry phase accumulates as cells evolve. When phase crosses
-        pi thresholds, the preferred correlation flips from "same state"
-        to "complementary state" — the system learns which correlations
-        matter through geometric evolution.
-
-        Entanglement strength adapts: links whose cells stay correlated
-        get stronger, uncorrelated links weaken.
+        Phase accumulation and correlation history recording live in
+        _record_entanglement_step(), called only after accepted Metropolis moves so
+        that compute_total_energy() has no side effects and rejected trial moves do
+        not mutate entanglement state.
         """
         energy = 0.0
         for link in self.entanglement_links:
@@ -398,28 +430,31 @@ class HolographicMandala(MandalaComputer):
             cb = self.cells[link.cell_b]
             state_diff = abs(ca.state - cb.state)
 
-            # Berry phase determines correlation mode
-            # phase near 0, 2pi, 4pi... -> same state preferred
-            # phase near pi, 3pi, 5pi... -> complementary preferred
             phase_mode = math.cos(link.phase)
             if phase_mode >= 0:
-                # Same-state correlation
                 energy += link.strength * math.sin(state_diff * math.pi / 4) ** 2
             else:
-                # Complementary correlation (state_diff near 4 = opposite on octahedron)
                 complementary_diff = abs(state_diff - 4)
                 energy += link.strength * math.sin(complementary_diff * math.pi / 4) ** 2
 
-            # Accumulate Berry phase
-            link.phase += state_diff * math.pi / (4 * self.sacred_geometry)
+        return energy
 
-            # Track correlation for adaptive strength
+    def _record_entanglement_step(self, active_indices: Optional[set] = None):
+        """Advance Berry phase and correlation history after an accepted move."""
+        for link in self.entanglement_links:
+            if active_indices is not None:
+                if link.cell_a not in active_indices and link.cell_b not in active_indices:
+                    continue
+            ca = self.cells[link.cell_a]
+            cb = self.cells[link.cell_b]
+            state_diff = abs(ca.state - cb.state)
+            phase_mode = math.cos(link.phase)
+
+            link.phase += state_diff * math.pi / (4 * self.sacred_geometry)
             correlated = (state_diff == 0) if phase_mode >= 0 else (abs(state_diff - 4) <= 1)
             link.correlation_history.append(correlated)
             if len(link.correlation_history) > 50:
                 link.correlation_history.pop(0)
-
-        return energy
 
     def _adapt_entanglement(self):
         """
@@ -491,13 +526,15 @@ class HolographicMandala(MandalaComputer):
         dE = E_new - E_old
 
         # Metropolis acceptance
-        if dE < 0:
-            return dE
+        accepted = dE < 0
+        if not accepted:
+            exp_arg = -dE / max(self.temperature, 1e-15)
+            p_accept = math.exp(min(exp_arg, 500))
+            accepted = np.random.random() < p_accept
 
-        exp_arg = -dE / max(self.temperature, 1e-15)
-        p_accept = math.exp(min(exp_arg, 500))
-
-        if np.random.random() < p_accept:
+        if accepted:
+            touched = {cell_idx} | {p_idx for p_idx, _ in correlated_changes}
+            self._record_entanglement_step(active_indices=touched)
             return dE
 
         # Reject: restore all states
@@ -510,22 +547,65 @@ class HolographicMandala(MandalaComputer):
     # Renormalization solver: coarse-to-fine with bidirectional propagation
     # ------------------------------------------------------------------
 
+    def _build_lean_targets(self, from_depth: int, to_depth: int) -> Dict[int, int]:
+        """Build soft energy-lean targets for to_depth from from_depth without overwriting states."""
+        if from_depth not in self.scale_solutions:
+            return {}
+        source_states = self.scale_solutions[from_depth]
+        if not source_states:
+            return {}
+        dominant = max(set(source_states), key=source_states.count)
+        to_ring = self.rings[to_depth]
+        targets: Dict[int, int] = {}
+        for link in self.entanglement_links:
+            if link.cell_a >= self.num_cells or link.cell_b >= self.num_cells:
+                continue
+            if link.depth_a == to_depth and link.depth_b == from_depth:
+                targets[link.cell_a] = self.cells[link.cell_b].state
+            elif link.depth_b == to_depth and link.depth_a == from_depth:
+                targets[link.cell_b] = self.cells[link.cell_a].state
+        for idx in to_ring.cell_indices:
+            if idx not in targets:
+                targets[idx] = dominant
+        return targets
+
+    def _ring_link_disagreement(self, depth: int) -> float:
+        """Mean sin^2 cross-ring disagreement across entanglement links touching depth."""
+        diffs = []
+        for link in self.entanglement_links:
+            if link.cell_a >= self.num_cells or link.cell_b >= self.num_cells:
+                continue
+            if link.depth_a == depth or link.depth_b == depth:
+                d_state = abs(self.cells[link.cell_a].state - self.cells[link.cell_b].state)
+                diffs.append(math.sin(d_state * math.pi / 4) ** 2)
+        return float(sum(diffs) / len(diffs)) if diffs else 0.0
+
     def renormalization_solve(self, max_steps_per_scale: int = 2000,
                               T_start: float = 3.0, T_end: float = 0.01,
-                              num_sweeps: int = 3) -> Dict:
+                              num_sweeps: int = 3,
+                              bidirectional_lean: bool = True,
+                              temp_decay: float = 0.6,
+                              lean_weight: float = 0.75,
+                              legacy_overwrite: bool = False) -> Dict:
         """
         Self-symmetry renormalization solver.
 
         1. Solve at coarsest scale (innermost ring) first
-        2. Propagate solution outward as initial condition for next scale
-        3. Refine at each scale with annealing
-        4. Sweep bidirectionally for consistency
+        2. Hand cross-scale guidance outward and inward as a soft energy lean
+           (or legacy state overwrite when legacy_overwrite=True)
+        3. Refine at each scale with decaying sweep start temperatures
+        4. Record per-sweep zoom_diffs showing what each scale saw and changed
 
         Args:
             max_steps_per_scale: Annealing steps per ring
-            T_start: Starting temperature per scale
+            T_start: Starting temperature on sweep 0
             T_end: Ending temperature per scale
-            num_sweeps: Number of inward-outward sweeps
+            num_sweeps: Number of outward-inward sweeps
+            bidirectional_lean: Also lean inward from finer rings (d+1 -> d)
+            temp_decay: Multiplier applied to T_start on each subsequent sweep
+            lean_weight: Soft sin^2 coupling weight toward adjacent-ring targets
+            legacy_overwrite: If True, reproduce the pre-fix one-way overwrite
+                and constant T_start for A/B comparison
         """
         if not self.rings:
             return {"error": "No rings — call encode_holographic first"}
@@ -533,89 +613,134 @@ class HolographicMandala(MandalaComputer):
         print(f"\n   Renormalization solve: {len(self.rings)} scales, {num_sweeps} sweeps")
         start = time.time()
         all_energies = []
+        zoom_diffs = []
 
-        for sweep in range(num_sweeps):
-            direction = "outward" if sweep % 2 == 0 else "inward"
-            ring_order = range(len(self.rings)) if direction == "outward" else range(len(self.rings) - 1, -1, -1)
+        try:
+            for sweep in range(num_sweeps):
+                direction = "outward" if sweep % 2 == 0 else "inward"
+                ring_order = range(len(self.rings)) if direction == "outward" else range(len(self.rings) - 1, -1, -1)
+                t_start_sweep = T_start if legacy_overwrite else max(T_end, T_start * (temp_decay ** sweep))
 
-            # Adapt entanglement between sweeps
-            if sweep > 0:
-                self._adapt_entanglement()
+                # Adapt entanglement between sweeps
+                if sweep > 0:
+                    self._adapt_entanglement()
 
-            print(f"\n   Sweep {sweep} ({direction}):")
+                print(f"\n   Sweep {sweep} ({direction}, T_start={t_start_sweep:.3f}):")
 
-            for d in ring_order:
-                ring = self.rings[d]
-                active_cells = ring.cell_indices
+                for d in ring_order:
+                    ring = self.rings[d]
+                    active_cells = ring.cell_indices
+                    active_set = set(active_cells)
+                    lean_source: Optional[int] = None
 
-                # If outward sweep and we have inner solution, seed from it
-                if direction == "outward" and d > 0 and (d - 1) in self.scale_solutions:
-                    self._propagate_solution(d - 1, d)
+                    self._active_lean_targets = None
+                    self._active_lean_weight = 0.0
 
-                # Anneal only cells in this ring (freeze others)
-                frozen_states = {i: self.cells[i].state for i in range(self.num_cells)
-                                 if i not in active_cells}
+                    if legacy_overwrite:
+                        if direction == "outward" and d > 0 and (d - 1) in self.scale_solutions:
+                            self._propagate_solution(d - 1, d)
+                            lean_source = d - 1
+                    else:
+                        if direction == "outward" and d > 0 and (d - 1) in self.scale_solutions:
+                            lean_source = d - 1
+                        elif direction == "inward" and bidirectional_lean and d + 1 < len(self.rings) and (d + 1) in self.scale_solutions:
+                            lean_source = d + 1
+                        if lean_source is not None and lean_weight > 0.0:
+                            self._active_lean_targets = self._build_lean_targets(lean_source, d)
+                            self._active_lean_weight = lean_weight
 
-                steps_done = 0
-                for step in range(max_steps_per_scale):
-                    frac = step / max(max_steps_per_scale - 1, 1)
-                    self.temperature = T_start * (T_end / max(T_start, 1e-15)) ** frac
+                    e_before_raw = self.compute_total_energy() - self._active_lean_energy()
+                    disagree_before = self._ring_link_disagreement(d)
+                    states_before = [self.cells[i].state for i in active_cells]
 
-                    # Only propose moves for cells in this ring
-                    ci = active_cells[np.random.randint(0, len(active_cells))]
-                    cell = self.cells[ci]
-                    E_old = self.compute_total_energy()
-                    old_s = cell.state
-                    cell.state = np.random.randint(0, self.sacred_geometry)
+                    # Anneal only cells in this ring (freeze others)
+                    frozen_states = {i: self.cells[i].state for i in range(self.num_cells)
+                                     if i not in active_set}
 
-                    # Correlated entanglement updates (only within active + linked cells)
-                    correlated = []
-                    for link in self.entanglement_links:
-                        partner = None
-                        if link.cell_a == ci:
-                            partner = link.cell_b
-                        elif link.cell_b == ci:
-                            partner = link.cell_a
-                        if partner is not None and partner not in frozen_states:
-                            if np.random.random() < link.strength:
-                                correlated.append((partner, self.cells[partner].state))
-                                self.cells[partner].state = cell.state
+                    for step in range(max_steps_per_scale):
+                        frac = step / max(max_steps_per_scale - 1, 1)
+                        self.temperature = t_start_sweep * (T_end / max(t_start_sweep, 1e-15)) ** frac
 
-                    E_new = self.compute_total_energy()
-                    dE = E_new - E_old
+                        ci = active_cells[np.random.randint(0, len(active_cells))]
+                        cell = self.cells[ci]
+                        E_old = self.compute_total_energy()
+                        old_s = cell.state
+                        cell.state = np.random.randint(0, self.sacred_geometry)
 
-                    accept = dE < 0
-                    if not accept:
-                        exp_arg = -dE / max(self.temperature, 1e-15)
-                        accept = np.random.random() < math.exp(min(exp_arg, 500))
+                        correlated = []
+                        for link in self.entanglement_links:
+                            partner = None
+                            if link.cell_a == ci:
+                                partner = link.cell_b
+                            elif link.cell_b == ci:
+                                partner = link.cell_a
+                            if partner is not None and partner not in frozen_states:
+                                if np.random.random() < link.strength:
+                                    correlated.append((partner, self.cells[partner].state))
+                                    self.cells[partner].state = cell.state
 
-                    if not accept:
-                        cell.state = old_s
-                        for pi, ps in correlated:
-                            self.cells[pi].state = ps
+                        E_new = self.compute_total_energy()
+                        dE = E_new - E_old
 
-                    # Restore any accidentally changed frozen cells
-                    for fi, fs in frozen_states.items():
-                        self.cells[fi].state = fs
+                        accept = dE < 0
+                        if not accept:
+                            exp_arg = -dE / max(self.temperature, 1e-15)
+                            accept = np.random.random() < math.exp(min(exp_arg, 500))
 
-                    steps_done = step
+                        if accept:
+                            touched = {ci} | {pi for pi, _ in correlated}
+                            self._record_entanglement_step(active_indices=touched)
+                        else:
+                            cell.state = old_s
+                            for pi, ps in correlated:
+                                self.cells[pi].state = ps
 
-                E = self.compute_total_energy()
-                all_energies.append(E)
-                self.energy_history.append(E)
+                        for fi, fs in frozen_states.items():
+                            self.cells[fi].state = fs
 
-                # Save solution at this scale
-                self.scale_solutions[d] = [self.cells[i].state for i in active_cells]
+                    # Clear temporary sweep lean before logging unleaned energy
+                    self._active_lean_targets = None
+                    self._active_lean_weight = 0.0
 
-                self._emit_sensor("energy.total", sweep * 1000 + d * 100, E,
-                                  {"sweep": sweep, "depth": d, "direction": direction})
+                    E = self.compute_total_energy()
+                    all_energies.append(E)
+                    self.energy_history.append(E)
 
-                glyph = "".join(
-                    _STATE_GLYPHS[self.cells[i].state] if self.cells[i].state < len(_STATE_GLYPHS) else "?"
-                    for i in active_cells[:8]
-                )
-                print(f"      Ring {d} (r={ring.radius:.2f}, {len(active_cells)} cells): "
-                      f"E={E:.4f}  {glyph}")
+                    states_after = [self.cells[i].state for i in active_cells]
+                    self.scale_solutions[d] = states_after
+                    disagree_after = self._ring_link_disagreement(d)
+                    changed_cells = sum(1 for a, b in zip(states_before, states_after) if a != b)
+                    dom = max(set(states_after), key=states_after.count) if states_after else None
+
+                    zoom_diffs.append({
+                        "sweep": sweep,
+                        "direction": direction,
+                        "ring_depth": d,
+                        "scale_factor": ring.scale_factor,
+                        "t_start_sweep": t_start_sweep,
+                        "lean_source_depth": lean_source,
+                        "energy_before": e_before_raw,
+                        "energy_after": E,
+                        "delta_energy": E - e_before_raw,
+                        "changed_cells": changed_cells,
+                        "num_cells": len(active_cells),
+                        "disagreement_before": disagree_before,
+                        "disagreement_after": disagree_after,
+                        "dominant_state": dom,
+                    })
+
+                    self._emit_sensor("energy.total", sweep * 1000 + d * 100, E,
+                                      {"sweep": sweep, "depth": d, "direction": direction})
+
+                    glyph = "".join(
+                        _STATE_GLYPHS[self.cells[i].state] if self.cells[i].state < len(_STATE_GLYPHS) else "?"
+                        for i in active_cells[:8]
+                    )
+                    print(f"      Ring {d} (r={ring.radius:.2f}, {len(active_cells)} cells): "
+                          f"E={E:.4f}  {glyph}")
+        finally:
+            self._active_lean_targets = None
+            self._active_lean_weight = 0.0
 
         elapsed = time.time() - start
         final_energy = self.compute_total_energy()
@@ -630,6 +755,7 @@ class HolographicMandala(MandalaComputer):
             "solution": self.solution,
             "scale_solutions": dict(self.scale_solutions),
             "energy_history": all_energies,
+            "zoom_diffs": zoom_diffs,
         }
 
     def _propagate_solution(self, from_depth: int, to_depth: int):
@@ -674,7 +800,11 @@ class HolographicMandala(MandalaComputer):
     def holographic_solve(self, problem_type_enum: ProblemType, problem_data: Dict,
                           max_steps_per_scale: int = 2000,
                           T_start: float = 3.0, T_end: float = 0.01,
-                          num_sweeps: int = 3) -> Dict:
+                          num_sweeps: int = 3,
+                          bidirectional_lean: bool = True,
+                          temp_decay: float = 0.6,
+                          lean_weight: float = 0.75,
+                          legacy_overwrite: bool = False) -> Dict:
         """
         Full holographic solve pipeline:
         1. Encode problem holographically (boundary -> interior)
@@ -694,6 +824,10 @@ class HolographicMandala(MandalaComputer):
             T_start=T_start,
             T_end=T_end,
             num_sweeps=num_sweeps,
+            bidirectional_lean=bidirectional_lean,
+            temp_decay=temp_decay,
+            lean_weight=lean_weight,
+            legacy_overwrite=legacy_overwrite,
         )
 
         # Step 3: Report
